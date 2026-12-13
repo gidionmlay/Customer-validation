@@ -1,4 +1,4 @@
-import { AlertCircle, CheckCircle2, RefreshCw, Shield } from 'lucide-react';
+import { AlertCircle, CheckCircle2, RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { CompletionLayout, SurveyHeader, SurveyShell } from '@/components/layout';
 import { Button, Spinner } from '@/components/ui';
@@ -127,23 +127,7 @@ export function SurveyCompletion() {
       );
     }
 
-    return (
-      <div className="flex items-start gap-3">
-        <Shield
-          className="mt-0.5 h-5 w-5 shrink-0 text-[var(--color-success-text)]"
-          strokeWidth={1.5}
-          aria-hidden="true"
-        />
-        <div>
-          <p className="text-body-small font-semibold text-[var(--color-success-text)]">
-            {t('survey.completion.localNoticeTitle')}
-          </p>
-          <p className="mt-1 text-body-small text-[var(--color-success-text)]/90">
-            {t('survey.completion.localNoticeBody')}
-          </p>
-        </div>
-      </div>
-    );
+    return null;
   };
 
   return (
@@ -185,7 +169,6 @@ export function SurveyCompletion() {
             </Button>
           </div>
         }
-        researchAttribution="My Steward — Customer Problem & Market Segment Validation"
       />
     </SurveyShell>
   );
