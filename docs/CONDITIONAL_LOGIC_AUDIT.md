@@ -1,0 +1,14 @@
+# Conditional Logic & State Reconciliation Audit — Phase 09
+
+## 1. Conditional Dependencies
+
+| Dependent Question ID                   | Source Question ID             | Trigger Condition                                                    | Hidden-State & Payload Cleanup                                                                                                                                                                                                            |
+| --------------------------------------- | ------------------------------ | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `experience_primary_challenge_severity` | `experience_primary_challenge` | `not_equals "no_major_challenge"`                                    | Frontend `reconcileSurveyState()` strips `experience_primary_challenge_severity` if user switches to `no_major_challenge`; backend `validate_survey_submission()` rejects inconsistent severity with `422 CONDITIONAL_INCONSISTENCY`.     |
+| `needs_primary_priority`                | `needs_desired_improvements`   | `min_selections: 2` (visible); auto-derived when `1` option selected | Frontend clears `needs_primary_priority` if its chosen option is deselected; auto-derives when 1 option remains. Backend validates membership in `needs_desired_improvements` and auto-derives if 1 option is submitted without priority. |
+| `followup_contact`                      | `followup_interest`            | `equals ["yes", "maybe"]`                                            | Excluded from `buildResearchPayload()` always; `buildContactPayload()` returns `null` when `followup_interest = "no"`; backend rejects follow-up POST with `409 FOLLOWUP_NOT_ELIGIBLE`.                                                   |
+| `followup_contact_consent`              | `followup_interest`            | `equals ["yes", "maybe"]`                                            | Reconciled to `false` when `followup_interest = "no"`; backend rejects `consent = false` with `422 FOLLOWUP_CONSENT_REQUIRED`.                                                                                                            |
+
+## 2. Exclusive Option Rules
+
+All 4 multiple-choice questions with exclusive options (`profile_income_sources: no_income`, `experience_consequences_30d: none`, `behaviour_tracking_methods: not_tracking`, `behaviour_method_difficulties: nothing_really`) clear prior normal selections when selected, and clear the exclusive option when any normal option is selected afterward. Backend rejects combined exclusive + normal arrays with `422`.

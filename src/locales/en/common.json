@@ -1,0 +1,238 @@
+{
+  "app": {
+    "name": "My Steward",
+    "subtitle": "Financial Discovery Survey",
+    "phaseBadge": "Phase 00 — Project Foundation",
+    "statusLabel": "Development environment status",
+    "statusReady": "Foundation verified and ready for Phase 01",
+    "description": "Technical foundation initialized for the My Steward Customer Problem & Market Segment Validation initiative.",
+    "languageLabel": "Language"
+  },
+  "onboarding": {
+    "steps": {
+      "welcome": "Welcome",
+      "language": "Language",
+      "privacy": "Privacy",
+      "name": "About you",
+      "ready": "Ready"
+    },
+    "nav": {
+      "back": "Back",
+      "continue": "Continue",
+      "skip": "Skip for now"
+    },
+    "welcome": {
+      "editorialLabel": "MY STEWARD / FINANCIAL DISCOVERY",
+      "panelHeading": "A calm space to reflect on everyday money.",
+      "panelSupporting": "Your lived experience helps shape tools built around real human needs.",
+      "panelContext": "Private, voluntary, and designed around clarity.",
+      "title": "Everyone has a different relationship with money.",
+      "body1": "Managing money is not always simple. Some days feel manageable, while others can feel uncertain.",
+      "body2": "We are trying to better understand those everyday experiences.",
+      "body3": "There are no right or wrong answers. We simply want to understand your experience.",
+      "duration": "Approximately 5–7 minutes",
+      "languagesAvailable": "Available in English and Kiswahili",
+      "primaryCta": "Get started",
+      "secondaryCta": "Learn more about this research",
+      "moreInfoTitle": "About this research initiative",
+      "moreInfoBody": "My Steward is conducting independent discovery research with university students, young professionals, freelancers, and self-employed individuals to understand real financial habits, pressures, and support needs. We are not selling a product here—your honest perspective guides what gets built."
+    },
+    "language": {
+      "sectionLabel": "Language Preference",
+      "title": "Which language would you feel most comfortable using?",
+      "description": "You can change this later without losing your answers.",
+      "options": {
+        "en": {
+          "title": "English",
+          "description": "Continue in English"
+        },
+        "sw": {
+          "title": "Kiswahili",
+          "description": "Endelea kwa Kiswahili"
+        }
+      }
+    },
+    "privacy": {
+      "sectionLabel": "Participation & Privacy",
+      "title": "Before we continue, a quick note about your responses.",
+      "description": "Your answers will help us better understand real financial experiences. You choose what you want to share.",
+      "points": {
+        "voluntary": "Participation is completely voluntary, and you can stop at any time.",
+        "skippable": "You can skip optional questions whenever you prefer not to answer.",
+        "researchOnly": "Your responses are used strictly for product and market research.",
+        "noSensitive": "Do not share sensitive banking credentials or account numbers.",
+        "contactOptional": "Contact information is never required unless you later choose to join follow-up conversations."
+      },
+      "readMore": "Read full research information",
+      "hideMore": "Hide full research information",
+      "fullInfoTitle": "Full Research & Privacy Information",
+      "fullInfoBody": "All survey responses are analysed in aggregate to identify common financial challenges across customer segments. Any preferred name you share is used only to personalize this conversation and is never used as a unique identifier. Follow-up contact details, if offered at the end of the survey, are stored separately from your research answers.",
+      "consentLabel": "I'm happy to take part in this research.",
+      "consentRequiredHint": "Please confirm above to continue."
+    },
+    "name": {
+      "panelLabel": "Personalization",
+      "panelHeading": "A conversation, not a form.",
+      "panelSupporting": "We'll only use your name naturally at a few moments—never repetitively.",
+      "panelContext": "Completely optional.",
+      "sectionLabel": "About You",
+      "title": "First things first, what should we call you?",
+      "description": "Your first name or nickname is enough. We'd love to make this conversation feel a little more personal.",
+      "inputLabel": "Preferred first name",
+      "placeholder": "Your first name or nickname",
+      "skipCta": "I'd rather skip this",
+      "errors": {
+        "tooLong": "Please keep your preferred name within 60 characters."
+      }
+    },
+    "ready": {
+      "sectionLabel": "Ready to Begin",
+      "greetingNamed": "Nice to meet you, {{name}}.",
+      "greetingFallback": "Thanks for being here.",
+      "reassurance": "Next, we'll ask a few questions about your everyday experience with money. Nothing here is a test.",
+      "statement": "Let's start from where you are.",
+      "supportingLine": "We'll begin with a few simple questions about you and your everyday life.",
+      "cta": "Let's begin"
+    },
+    "handoff": {
+      "eyebrow": "Onboarding Complete",
+      "titleNamed": "You're all set, {{name}}.",
+      "titleFallback": "You're all set.",
+      "description": "The onboarding flow is complete. The interactive survey question library will be connected here in Phase 04.",
+      "restartCta": "Restart onboarding"
+    }
+  },
+  "questions": {
+    "common": {
+      "optional": "Optional"
+    },
+    "other": {
+      "inputLabel": "Please specify for {{option}}",
+      "placeholder": "Tell us a little more..."
+    },
+    "multiple": {
+      "selectedCount": "{{count}} selected"
+    },
+    "dynamic": {
+      "emptyState": "Select at least one option in the previous question to prioritize it here."
+    },
+    "validation": {
+      "chooseOne": "Please choose an option before continuing.",
+      "chooseAtLeastOne": "Choose at least one option that feels closest to your experience.",
+      "otherRequired": "Please share a few words for the option you selected.",
+      "textRequired": "Please share a brief response before continuing.",
+      "maxLength": "Please keep your response within {{max}} characters.",
+      "ratingRequired": "Please select a rating on the scale.",
+      "consentRequired": "Please confirm above to continue.",
+      "contactInvalid": "Please enter a valid email address or phone number."
+    },
+    "frequencyScale": {
+      "never": "Never",
+      "once": "Once",
+      "two_three_times": "2–3 times",
+      "weekly": "Weekly",
+      "daily_almost_daily": "Daily or almost daily",
+      "not_applicable": "Not applicable"
+    },
+    "demo": {
+      "predictability": {
+        "title": "How predictable is the money you receive?",
+        "desc": "Choose the answer that feels closest to your typical month.",
+        "very": "Very predictable",
+        "mostly": "Mostly predictable",
+        "changes": "It changes from time to time",
+        "unpredictable": "Quite unpredictable",
+        "none": "I don't have regular income"
+      },
+      "incomeSource": {
+        "title": "Where does most of your money come from?",
+        "desc": "Select as many sources as apply—there is no limit.",
+        "salary": "Salary or regular wage",
+        "business": "Small business or trade",
+        "freelance": "Freelance or gig work",
+        "family": "Family or partner support",
+        "allowance": "Student allowance or scholarship",
+        "other": "Something else",
+        "noIncome": "I currently have no income"
+      },
+      "location": {
+        "title": "Where are you currently based?",
+        "desc": "City, town, or region.",
+        "placeholder": "e.g. Dar es Salaam or Nairobi"
+      },
+      "reflection": {
+        "title": "What would a healthier financial life mean to you?",
+        "desc": "Share as much or as little as you're comfortable with.",
+        "placeholder": "Write freely...",
+        "reassurance": "Your reflection stays private."
+      },
+      "frequency": {
+        "title": "In the past 30 days, how often has this happened?",
+        "situation": "Made an unplanned purchase that affected your budget"
+      },
+      "rating": {
+        "title": "How much does this challenge affect your everyday life?",
+        "minLabel": "Not much",
+        "maxLabel": "A lot"
+      },
+      "incomeRange": {
+        "title": "Roughly how much money do you have to work with in a typical month?",
+        "desc": "Ranges are approximate and completely optional.",
+        "reassurance": "Used only to understand differences across financial situations.",
+        "no_income": "No current income",
+        "below_100k": "Below TZS 100,000",
+        "100k_249k": "TZS 100,000–249,999",
+        "250k_499k": "TZS 250,000–499,999",
+        "500k_999k": "TZS 500,000–999,999",
+        "1m_1999k": "TZS 1,000,000–1,999,999",
+        "2m_plus": "TZS 2,000,000 or more",
+        "prefer_not": "I'd rather not say"
+      },
+      "goals": {
+        "title": "What would you most like to improve?",
+        "savings": "Saving consistently",
+        "spending": "Understanding spending",
+        "planning": "Planning ahead",
+        "stress": "Reducing financial stress"
+      },
+      "priority": {
+        "title": "{{name}}, of everything you've selected, which one would make the biggest difference in your life right now?",
+        "titleFallback": "Of everything you've selected, which one would make the biggest difference in your life right now?"
+      },
+      "followUpConsent": {
+        "title": "Would you be open to a brief follow-up conversation?",
+        "desc": "Completely optional and stored separately from your survey answers.",
+        "label": "Yes, I'm open to a short follow-up chat."
+      }
+    }
+  },
+  "session": {
+    "hydrating": "Restoring your progress…",
+    "autosave": "Progress saved for this session",
+    "restoredAnnouncement": "Your previous progress has been restored.",
+    "resume": {
+      "titleNamed": "Welcome back, {{name}}.",
+      "titleFallback": "Welcome back.",
+      "body": "You can continue from where you left off, or start again.",
+      "continueCta": "Continue",
+      "startAgainCta": "Start again"
+    },
+    "confirmReset": {
+      "title": "Start again?",
+      "body": "Your current survey answers on this device will be cleared.",
+      "keepCta": "Keep my progress",
+      "confirmCta": "Start again"
+    },
+    "corrupted": {
+      "title": "Couldn’t restore your previous progress.",
+      "body": "You can start again safely.",
+      "startAgainCta": "Start again"
+    },
+    "errorBoundary": {
+      "title": "Something went wrong.",
+      "body": "Your progress on this page may still be available.",
+      "tryAgainCta": "Try again",
+      "startAgainCta": "Start again"
+    }
+  }
+}

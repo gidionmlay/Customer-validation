@@ -1,0 +1,332 @@
+{
+  "survey": {
+    "nav": {
+      "finish": "Kamilisha utafiti",
+      "sectionProgress": "Sehemu ya {{current}} kati ya {{total}}"
+    },
+    "frequencyScale": {
+      "momentCounter": "Hali ya {{current}} kati ya {{total}}",
+      "never": "Haijawahi kutokea",
+      "once": "Mara moja",
+      "two_to_three": "Mara 2–3",
+      "weekly": "Kila wiki",
+      "daily_or_almost_daily": "Kila siku au karibu kila siku",
+      "not_applicable": "Haitumiki kwangu"
+    },
+    "sections": {
+      "section_01_profile": {
+        "title": "Kukufahamu kidogo",
+        "number": "Sehemu ya 01",
+        "statement": "Tuanze kwa kukufahamu kidogo.",
+        "supporting": "Hii itatusaidia kuelewa jinsi hali tofauti za maisha zinavyoathiri namna watu wanavyohusiana na fedha."
+      },
+      "section_02_experience": {
+        "title": "Uzoefu wako wa kila siku na fedha",
+        "number": "Sehemu ya 02",
+        "statement": "Sasa tuzungumzie hali za kawaida za kila siku kuhusu fedha.",
+        "supporting": "Hakuna jibu zuri au baya — tunataka kuelewa kile kinachotokea kwenye maisha halisi."
+      },
+      "section_03_behaviours": {
+        "title": "Ulijaribu nini hadi sasa",
+        "number": "Sehemu ya 03",
+        "statement": "Kila mtu ana namna yake ya kusimamia fedha.",
+        "supporting": "Tuangalie njia ulizowahi kutumia na kile ambacho kinakufaa katika maisha yako."
+      },
+      "section_04_needs": {
+        "title": "Kuangalia mbele",
+        "number": "Sehemu ya 04",
+        "statement": "{{name}}, tuangalie kile ungependa kuboresha.",
+        "statementFallback": "Sasa tuangalie mbele.",
+        "supporting": "Ni nini kingefanya maisha yako ya kifedha yawe bora, wazi zaidi au yenye utulivu zaidi?"
+      },
+      "section_05_support": {
+        "title": "Kupata msaada bora zaidi",
+        "number": "Sehemu ya 05",
+        "statement": "Tumekaribia kumaliza.",
+        "supporting": "Maswali machache ya mwisho yatatusaidia kuelewa aina ya msaada ambayo watu wangeiona kuwa na manufaa kweli."
+      }
+    },
+    "questions": {
+      "profile_age_group": {
+        "title": "Uko katika kundi lipi la umri?",
+        "options": {
+          "18_24": "18–24",
+          "25_34": "25–34",
+          "35_44": "35–44",
+          "45_plus": "45 au zaidi",
+          "prefer_not_to_say": "Ningependa kutosema"
+        }
+      },
+      "profile_current_activity": {
+        "title": "Ni kipi kinaelezea vizuri zaidi kile unachofanya kwa sasa?",
+        "options": {
+          "student": "Ninasoma chuo kikuu au chuo",
+          "employed": "Nimeajiriwa",
+          "freelancer": "Ninafanya kazi huru (freelancer)",
+          "self_employed": "Nimejiajiri",
+          "business_owner": "Ninaendesha biashara",
+          "seeking_work": "Kwa sasa ninatafuta kazi",
+          "other": "Kitu kingine"
+        }
+      },
+      "profile_location": {
+        "title": "Unaishi wapi kwa sasa?",
+        "description": "Mji au mkoa unatosha.",
+        "placeholder": "Mfano: Dar es Salaam au Arusha"
+      },
+      "profile_income_sources": {
+        "title": "Sehemu kubwa ya pesa zako kawaida inatoka wapi?",
+        "description": "Chagua vyote vinavyohusika.",
+        "options": {
+          "salary": "Mshahara",
+          "student_allowance": "Mkopo au posho ya mwanafunzi",
+          "family_support": "Msaada wa familia au mlezi",
+          "business": "Biashara yangu",
+          "freelance": "Kazi huru au za mkataba",
+          "casual_jobs": "Kazi za muda au vibarua",
+          "investments": "Uwekezaji",
+          "no_income": "Kwa sasa sina chanzo cha kipato",
+          "other": "Mahali pengine"
+        }
+      },
+      "profile_monthly_money_range": {
+        "title": "Kwa mwezi wa kawaida, unapokea takriban kiasi gani cha pesa?",
+        "description": "Makadirio yanatosha kabisa.",
+        "options": {
+          "no_income": "Sina kipato kwa sasa",
+          "below_100k": "Chini ya TZS 100,000",
+          "100k_249k": "TZS 100,000–249,999",
+          "250k_499k": "TZS 250,000–499,999",
+          "500k_999k": "TZS 500,000–999,999",
+          "1m_1999k": "TZS 1,000,000–1,999,999",
+          "2m_plus": "TZS 2,000,000 au zaidi",
+          "prefer_not_to_say": "Ningependa kutosema"
+        }
+      },
+      "profile_income_predictability": {
+        "title": "Je, pesa unazopokea kawaida zinatabirika?",
+        "options": {
+          "very_predictable": "Ndiyo, kawaida najua lini na kiasi gani nitapokea",
+          "mostly_predictable": "Mara nyingi zinatabirika",
+          "changes_sometimes": "Zinabadilika mara kwa mara",
+          "quite_unpredictable": "Hazitabiriki kabisa",
+          "no_regular_income": "Sina kipato cha kudumu"
+        }
+      },
+      "experience_frequency_30d": {
+        "title": "Ukifikiria siku 30 zilizopita, hali hii imekutokea mara ngapi?",
+        "items": {
+          "lost_track_spending": "Kupoteza mwelekeo wa wapi pesa zangu zilienda",
+          "unplanned_purchase": "Kununua kitu ambacho sikuwa nimekipanga",
+          "difficulty_saving": "Kuona ugumu wa kuweka akiba",
+          "ran_out_before_next_income": "Kuishiwa pesa kabla ya kupokea nyingine",
+          "difficulty_following_plan": "Kuona ugumu wa kufuata mpango au bajeti yangu",
+          "unexpected_expenses": "Kupata gharama ya ghafla iliyoathiri mipango yangu",
+          "difficulty_debt_payment": "Kuona ugumu wa kulipa deni kwa wakati",
+          "uncertain_financial_decision": "Kujisikia kutokuwa na uhakika kuhusu uamuzi wa kifedha",
+          "worried_financial_future": "Kuwa na wasiwasi kuhusu mustakabali wangu wa kifedha"
+        }
+      },
+      "experience_primary_challenge": {
+        "title": "Kati ya changamoto za kifedha unazopitia, ipi inaonekana kuwa ngumu zaidi sasa?",
+        "options": {
+          "understanding_spending": "Kuelewa wapi pesa zangu zinaenda",
+          "unnecessary_spending": "Kudhibiti matumizi yasiyo ya lazima",
+          "consistent_saving": "Kuweka akiba kwa uthabiti",
+          "insufficient_income": "Kutokuwa na kipato cha kutosha",
+          "unpredictable_income": "Kutojua ni lini nitapokea pesa",
+          "unexpected_expenses": "Kukabiliana na gharama za ghafla",
+          "managing_debt": "Kusimamia madeni niliyonayo",
+          "financial_decisions": "Kujua jinsi ya kufanya maamuzi bora ya kifedha",
+          "future_planning": "Kupanga kwa ajili ya maisha yangu ya baadaye",
+          "no_major_challenge": "Sina changamoto kubwa ya kifedha kwa sasa",
+          "other": "Kitu kingine"
+        }
+      },
+      "experience_primary_challenge_severity": {
+        "title": "Changamoto hii inaathiri maisha yako ya kila siku kwa kiasi gani?",
+        "minLabel": "Kidogo sana",
+        "maxLabel": "Kwa kiasi kikubwa"
+      },
+      "experience_consequences_30d": {
+        "title": "Katika mwezi uliopita, je, changamoto za kifedha zimesababisha hali zozote kati ya hizi?",
+        "description": "Chagua yote yanayoendana na hali yako.",
+        "options": {
+          "could_not_save": "Sikuweza kuweka akiba kama nilivyotaka",
+          "borrowed_money": "Nililazimika kukopa pesa",
+          "delayed_payment": "Nilichelewa kulipa kitu muhimu",
+          "ran_out_of_money": "Niliishiwa na pesa",
+          "missed_goal": "Sikuweza kufikia lengo nililokuwa nimepanga",
+          "felt_stressed": "Nilijisikia msongo au wasiwasi kuhusu pesa",
+          "cut_back_essentials": "Nililazimika kupunguza mahitaji muhimu",
+          "missed_opportunity": "Nilikosa fursa ya biashara au uwekezaji",
+          "none": "Hakuna kati ya hizi",
+          "other": "Kitu kingine"
+        }
+      },
+      "experience_recent_story": {
+        "title": "Je, ungependa kushiriki tukio la hivi karibuni ambapo kusimamia pesa kulionekana kuwa kugumu?",
+        "description": "Shiriki kwa kadri unavyojisikia huru.",
+        "placeholder": "Shiriki tukio kwa maneno yako mwenyewe...",
+        "reassurance": "Maelezo yako yanabaki kuwa ya siri na yanatusaidia kuelewa uhalisia."
+      },
+      "behaviour_tracking_methods": {
+        "title": "Kwa kawaida unafuatiliaje pesa zako?",
+        "description": "Chagua yote yanayokuhusu.",
+        "options": {
+          "in_head": "Nakumbuka tu kichwani",
+          "notebook": "Naandika kwenye daftari",
+          "spreadsheets": "Natumia Excel au Google Sheets",
+          "finance_app": "Natumia app ya kusimamia fedha",
+          "bank_mobile_statements": "Naangalia taarifa za benki au pesa za simu",
+          "separate_accounts": "Natenganisha pesa kwenye akaunti au pochi tofauti",
+          "friends_family": "Naomba msaada au ushauri kwa marafiki au familia",
+          "not_tracking": "Kwa kweli sifuatilii",
+          "other": "Nina njia nyingine"
+        }
+      },
+      "behaviour_current_method_effectiveness": {
+        "title": "Njia yako ya sasa ya kusimamia pesa inakusaidia kwa kiasi gani?",
+        "options": {
+          "not_working": "Hainisaidii kabisa",
+          "could_be_better": "Inaweza kuwa bora zaidi",
+          "works_sometimes": "Inafanya kazi mara kwa mara",
+          "working_quite_well": "Inafanya kazi vizuri kiasi",
+          "working_really_well": "Inanisaidia vizuri sana",
+          "no_method": "Sina njia maalum"
+        }
+      },
+      "behaviour_method_difficulties": {
+        "title": "Ni nini kinachofanya kusimamia pesa zako kuwe kugumu kwa njia yako ya sasa?",
+        "description": "Chagua yote yanayoendana na hali yako.",
+        "options": {
+          "too_much_effort": "Inachukua muda au nguvu nyingi sana",
+          "forget_to_track": "Mara nyingi nasahau kufuatilia",
+          "feels_complicated": "Inaonekana kuwa ngumu au yenye utata",
+          "no_future_prep": "Hainisaidii kujiandaa kwa siku zijazo",
+          "struggle_decisions": "Bado napata ugumu kufanya maamuzi mazuri ya kifedha",
+          "irregular_income_fit": "Haifanyi kazi vizuri mapato yangu yanapobadilika",
+          "lack_guidance": "Sipati mwongozo wa kutosha",
+          "too_expensive": "Inagharimu zaidi ya uwezo wangu",
+          "privacy_security": "Nina wasiwasi kuhusu faragha au usalama",
+          "nothing_really": "Hakuna tatizo kubwa",
+          "other": "Kitu kingine"
+        }
+      },
+      "behaviour_improvement_attempts": {
+        "title": "Katika miezi mitatu iliyopita, je, umejaribu kuboresha namna unavyosimamia pesa?",
+        "options": {
+          "yes_consistent": "Ndiyo, na nimeweza kuendelea kwa uthabiti",
+          "yes_struggled": "Ndiyo, lakini nimepata ugumu wa kuendelea kwa uthabiti",
+          "yes_stopped": "Ndiyo, lakini mwishowe niliacha",
+          "not_yet_like_to": "Bado, lakini ningependa kujaribu",
+          "no_need": "Hapana, sioni umuhimu kwa sasa"
+        }
+      },
+      "needs_desired_improvements": {
+        "title": "Ni mambo gani ungependa kuboresha zaidi kwenye maisha yako ya kifedha?",
+        "description": "Chagua yote yaliyo muhimu kwako.",
+        "options": {
+          "understand_spending": "Kuelewa wapi pesa zangu zinaenda",
+          "control_spending": "Kudhibiti matumizi yasiyo ya lazima",
+          "save_consistently": "Kuweka akiba kwa uthabiti zaidi",
+          "prepare_unexpected": "Kujiandaa kwa gharama za ghafla",
+          "manage_irregular_income": "Kusimamia vizuri mapato yasiyotabirika",
+          "reduce_debt": "Kusimamia au kupunguza madeni",
+          "increase_income": "Kuongeza kipato changu",
+          "better_decisions": "Kufanya maamuzi bora zaidi ya kifedha",
+          "achieve_goals": "Kupiga hatua kuelekea malengo ya kifedha",
+          "prepare_investing": "Kujiandaa kwa ajili ya uwekezaji",
+          "less_stress": "Kupunguza msongo kuhusu pesa",
+          "other": "Kitu kingine"
+        }
+      },
+      "needs_primary_priority": {
+        "title": "Kati ya mambo uliyochagua, ni lipi lingeleta mabadiliko makubwa zaidi maishani mwako sasa?"
+      },
+      "needs_urgency": {
+        "title": "Ungependa kuanza kuboresha sehemu hii ya maisha yako ya kifedha lini?",
+        "options": {
+          "asap": "Haraka iwezekanavyo",
+          "next_month": "Ndani ya mwezi ujao",
+          "next_three_months": "Ndani ya miezi mitatu ijayo",
+          "next_year": "Wakati fulani ndani ya mwaka ujao",
+          "not_focusing_now": "Si kitu ninachokizingatia kwa sasa"
+        }
+      },
+      "needs_financial_wellbeing_meaning": {
+        "title": "Fikiria kujisikia ukiwa na uhakika na utulivu zaidi na pesa zako. Hiyo ingekuwa na maana gani kwa maisha yako?",
+        "placeholder": "Kwangu mimi, ingekuwa na maana..."
+      },
+      "commercial_paid_financial_support": {
+        "title": "Je, umewahi kutumia pesa kwa kitu kilichokusaidia kusimamia au kuelewa fedha zako vizuri zaidi?",
+        "options": {
+          "yes_regularly": "Ndiyo, kwa sasa nalipa mara kwa mara",
+          "yes_occasionally": "Ndiyo, mara kwa mara",
+          "paid_before": "Nimewahi kulipia kitu hapo awali",
+          "no": "Hapana, sijawahi"
+        }
+      },
+      "commercial_monthly_price": {
+        "title": "Fikiria kupata huduma ya kidijitali inayokusaidia kweli kwenye changamoto yako kubwa ya kifedha. Ungejisikia huru kulipa kiasi gani kila mwezi?",
+        "options": {
+          "prefer_free": "Ningependelea huduma ya bure",
+          "under_1000": "Chini ya TZS 1,000",
+          "1000_2999": "TZS 1,000–2,999",
+          "3000_4999": "TZS 3,000–4,999",
+          "5000_9999": "TZS 5,000–9,999",
+          "10000_plus": "TZS 10,000 au zaidi",
+          "depends_helpfulness": "Ingetegemea jinsi inavyonisaidia",
+          "not_interested": "Nisingependa kuitumia"
+        }
+      },
+      "followup_interest": {
+        "title": "Je, ungependa kushiriki mazungumzo mengine au kujaribu kitu tunachojenga ili kuwasaidia watu kusimamia pesa vizuri zaidi?",
+        "options": {
+          "yes": "Ndiyo, ningefurahi",
+          "maybe": "Labda, ningependa kujua zaidi kwanza",
+          "no": "Si kwa sasa"
+        }
+      },
+      "followup_contact": {
+        "title": "Tunawezaje kuwasiliana nawe?",
+        "description": "Ukiwa tayari, acha anwani ya barua pepe au namba ya simu ili tuwasiliane nawe kuhusu utafiti ujao.",
+        "placeholder": "Barua pepe au namba ya simu"
+      },
+      "followup_contact_consent": {
+        "title": "Ruhusa ya kuwasiliana",
+        "label": "Niko tayari timu ya utafiti ya My Steward iwasiliane nami kuhusu utafiti au majaribio yajayo."
+      }
+    },
+    "completion": {
+      "eyebrow": "Utafiti Umekamilika",
+      "titleNamed": "Asante kwa kushiriki uzoefu wako, {{name}}.",
+      "titleFallback": "Asante kwa kushiriki uzoefu wako.",
+      "supporting1": "Kila safari ya kifedha ni tofauti.",
+      "supporting2": "Majibu yako yanatusaidia kuelewa changamoto halisi ambazo watu hukabiliana nazo na msaada wa kifedha wenye maana unaweza kuonekanaje.",
+      "localNoticeTitle": "Imehifadhiwa kwenye kifaa hiki",
+      "localNoticeBody": "Utafiti wako umekamilika kwenye kifaa hiki. Utumaji wa data kwenye seva utaunganishwa katika awamu ijayo.",
+      "reviewCta": "Pitia majibu",
+      "restartCta": "Anza kipindi kipya"
+    },
+    "submission": {
+      "submittingTitle": "Inatuma majibu yako…",
+      "submittingBody": "Tafadhali subiri kidogo tunapohifadhi majibu yako kwa usalama.",
+      "submittingNotice": "Inatuma majibu yako ya utafiti bila utambulisho kwa usalama.",
+      "receivedTitle": "Asante. Majibu yako yamepokelewa.",
+      "receivedNoticeTitle": "Majibu yamehifadhiwa kwa usalama",
+      "receivedNoticeBody": "Majibu yako ya utafiti yamehifadhiwa bila utambulisho. Taarifa za mawasiliano za hiari huhifadhiwa kando.",
+      "errorTitle": "Hatukuweza kutuma majibu yako kwa sasa.",
+      "errorBody": "Majibu yako bado yapo salama katika kipindi hiki.",
+      "retryNoticeTitle": "Tatizo la muda la muunganisho",
+      "fatalNoticeTitle": "Baadhi ya taarifa zinahitaji kupitiwa",
+      "errorPreservedNotice": "Hakuna kilichopotea. Unaweza kujaribu tena sasa au kurudi kupitia majibu yako.",
+      "tryAgainCta": "Jaribu tena",
+      "returnToSurveyCta": "Rudi kwenye utafiti",
+      "sendNowCta": "Tuma majibu",
+      "followUpErrorTitle": "Majibu yako ya utafiti yamehifadhiwa, lakini taarifa zako za mawasiliano hazikuweza kutumwa bado.",
+      "followUpErrorBody": "Unaweza kujaribu kutuma tena mawasiliano yako hapa chini bila kutuma tena utafiti.",
+      "retryFollowUpCta": "Jaribu kutuma mawasiliano tena"
+    }
+  }
+}

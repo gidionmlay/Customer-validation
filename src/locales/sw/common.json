@@ -1,0 +1,238 @@
+{
+  "app": {
+    "name": "My Steward",
+    "subtitle": "Utafiti wa Ugunduzi wa Kifedha",
+    "phaseBadge": "Awamu ya 00 — Msingi wa Mradi",
+    "statusLabel": "Hali ya mazingira ya maendeleo",
+    "statusReady": "Msingi umethibitishwa na uko tayari kwa Awamu ya 01",
+    "description": "Msingi wa kiufundi umeanzishwa kwa ajili ya utafiti wa My Steward wa kuthibitisha changamoto za wateja na makundi ya soko.",
+    "languageLabel": "Lugha"
+  },
+  "onboarding": {
+    "steps": {
+      "welcome": "Karibu",
+      "language": "Lugha",
+      "privacy": "Faragha",
+      "name": "Kukuhusu",
+      "ready": "Tayari"
+    },
+    "nav": {
+      "back": "Rudi",
+      "continue": "Endelea",
+      "skip": "Ruka kwa sasa"
+    },
+    "welcome": {
+      "editorialLabel": "MY STEWARD / UGUNDUZI WA KIFEDHA",
+      "panelHeading": "Nafasi tulivu ya kutafakari kuhusu fedha za kila siku.",
+      "panelSupporting": "Uzoefu wako wa maisha halisi unatusaidia kubuni zana zinazowafaa watu.",
+      "panelContext": "Ya faragha, ya hiari, na iliyoandaliwa kwa uwazi.",
+      "title": "Kila mtu ana namna yake ya kuhusiana na fedha.",
+      "body1": "Kusimamia fedha si jambo rahisi kila wakati. Kuna nyakati mambo yanaenda vizuri, na wakati mwingine yanaweza kuwa na sintofahamu.",
+      "body2": "Tunataka kuelewa zaidi uzoefu wako wa kila siku kuhusu fedha.",
+      "body3": "Hakuna jibu sahihi au lisilo sahihi. Tunataka tu kuelewa uzoefu wako.",
+      "duration": "Takriban dakika 5–7",
+      "languagesAvailable": "Inapatikana kwa Kiingereza na Kiswahili",
+      "primaryCta": "Tuanze",
+      "secondaryCta": "Jifunze zaidi kuhusu utafiti huu",
+      "moreInfoTitle": "Kuhusu utafiti huu",
+      "moreInfoBody": "My Steward inafanya utafiti huru na wanafunzi wa vyuo vikuu, wafanyakazi vijana, wafanyakazi huru, na waliojiajiri ili kuelewa tabia halisi za kifedha, changamoto, na mahitaji ya msaada. Hatuuzi bidhaa hapa—maoni yako ya kweli yanatuongoza."
+    },
+    "language": {
+      "sectionLabel": "Chaguo la Lugha",
+      "title": "Ni lugha ipi unajisikia huru zaidi kutumia?",
+      "description": "Unaweza kubadilisha lugha wakati wowote bila kupoteza majibu yako.",
+      "options": {
+        "en": {
+          "title": "English",
+          "description": "Continue in English"
+        },
+        "sw": {
+          "title": "Kiswahili",
+          "description": "Endelea kwa Kiswahili"
+        }
+      }
+    },
+    "privacy": {
+      "sectionLabel": "Ushiriki na Faragha",
+      "title": "Kabla hatujaendelea, maelezo mafupi kuhusu majibu yako.",
+      "description": "Majibu yako yatatusaidia kuelewa zaidi uzoefu halisi wa kifedha. Unachagua kile unachotaka kushiriki.",
+      "points": {
+        "voluntary": "Ushiriki ni wa hiari kabisa, na unaweza kusitisha wakati wowote.",
+        "skippable": "Unaweza kuruka maswali ya hiari pale ambapo hutaki kujibu.",
+        "researchOnly": "Majibu yako yanatumika kwa ajili ya utafiti wa bidhaa na soko pekee.",
+        "noSensitive": "Usishiriki taarifa nyeti za benki au namba za akaunti.",
+        "contactOptional": "Mawasiliano yako hayahitajiki isipokuwa ukichagua baadaye kushiriki mazungumzo ya ufuatiliaji."
+      },
+      "readMore": "Soma maelezo kamili ya utafiti",
+      "hideMore": "Ficha maelezo kamili",
+      "fullInfoTitle": "Maelezo Kamili ya Utafiti na Faragha",
+      "fullInfoBody": "Majibu yote ya utafiti yanachambuliwa kwa pamoja ili kubaini changamoto za kifedha katika makundi mbalimbali. Jina unalopendelea kutumia linatumika kufanya mazungumzo haya yawe ya kirafiki pekee na halitumiki kukutambulisha. Taarifa za mawasiliano, kama zitakapotolewa mwishoni mwa utafiti, huhifadhiwa kando na majibu yako.",
+      "consentLabel": "Niko tayari kushiriki katika utafiti huu.",
+      "consentRequiredHint": "Tafadhali thibitisha hapo juu ili kuendelea."
+    },
+    "name": {
+      "panelLabel": "Ubinafsishaji",
+      "panelHeading": "Mazungumzo, si fomu.",
+      "panelSupporting": "Tutatumia jina lako kwa kawaida katika nyakati chache tu—bila kurudia kupita kiasi.",
+      "panelContext": "Ni hiari kabisa.",
+      "sectionLabel": "Kukuhusu",
+      "title": "Kwanza kabisa, ungependa tukuite nani?",
+      "description": "Jina lako la kwanza au jina la utani linatosha. Tungependa mazungumzo haya yawe ya karibu zaidi.",
+      "inputLabel": "Jina unalopendelea",
+      "placeholder": "Jina lako la kwanza au la utani",
+      "skipCta": "Ningependa kuruka hatua hii",
+      "errors": {
+        "tooLong": "Tafadhali tumia jina lisilozidi herufi 60."
+      }
+    },
+    "ready": {
+      "sectionLabel": "Tayari Kuanza",
+      "greetingNamed": "Nimefurahi kukufahamu, {{name}}.",
+      "greetingFallback": "Asante kwa kuwa hapa.",
+      "reassurance": "Ifuatayo, tutakuuliza maswali machache kuhusu uzoefu wako wa kila siku na fedha. Hakuna mtihani hapa.",
+      "statement": "Tuanze ulipo sasa.",
+      "supportingLine": "Tutaanza na maswali machache rahisi kuhusu wewe na maisha yako ya kila siku.",
+      "cta": "Tuanze"
+    },
+    "handoff": {
+      "eyebrow": "Hatua ya Awali Imekamilika",
+      "titleNamed": "Uko tayari, {{name}}.",
+      "titleFallback": "Uko tayari.",
+      "description": "Hatua za awali zimekamilika. Maktaba ya maswali ya utafiti itaunganishwa hapa katika Awamu ya 04.",
+      "restartCta": "Anza upya"
+    }
+  },
+  "questions": {
+    "common": {
+      "optional": "Hiari"
+    },
+    "other": {
+      "inputLabel": "Tafadhali fafanua kuhusu {{option}}",
+      "placeholder": "Tuambie machache zaidi..."
+    },
+    "multiple": {
+      "selectedCount": "Umechagua {{count}}"
+    },
+    "dynamic": {
+      "emptyState": "Chagua angalau jibu moja katika swali lililopita ili kulipa kipaumbele hapa."
+    },
+    "validation": {
+      "chooseOne": "Tafadhali chagua jibu moja kabla ya kuendelea.",
+      "chooseAtLeastOne": "Chagua angalau jibu moja linaloakisi uzoefu wako.",
+      "otherRequired": "Tafadhali andika maelezo mafupi kwa chaguo ulilolichagua.",
+      "textRequired": "Tafadhali andika jibu fupi kabla ya kuendelea.",
+      "maxLength": "Tafadhali fupisha jibu lako lisizidi herufi {{max}}.",
+      "ratingRequired": "Tafadhali chagua kiwango kwenye mizani.",
+      "consentRequired": "Tafadhali thibitisha hapo juu ili kuendelea.",
+      "contactInvalid": "Tafadhali weka anwani sahihi ya barua pepe au namba ya simu."
+    },
+    "frequencyScale": {
+      "never": "Haijawahi kutokea",
+      "once": "Mara moja",
+      "two_three_times": "Mara 2–3",
+      "weekly": "Kila wiki",
+      "daily_almost_daily": "Kila siku au karibu kila siku",
+      "not_applicable": "Haitumiki kwangu"
+    },
+    "demo": {
+      "predictability": {
+        "title": "Mapato unayopokea yanatabirika kwa kiasi gani?",
+        "desc": "Chagua jibu linalokaribia zaidi hali yako ya kawaida ya mwezi.",
+        "very": "Yanatabirika sana",
+        "mostly": "Yanatabirika kwa kiasi kikubwa",
+        "changes": "Yanabadilika mara kwa mara",
+        "unpredictable": "Hayatabiriki kabisa",
+        "none": "Sina mapato ya kudumu"
+      },
+      "incomeSource": {
+        "title": "Sehemu kubwa ya pesa zako inatoka wapi?",
+        "desc": "Chagua vyanzo vyote vinavyohusika—hakuna kikomo.",
+        "salary": "Mshahara au malipo ya kawaida",
+        "business": "Biashara ndogo au ujasiriamali",
+        "freelance": "Kazi za kujitegemea au za muda",
+        "family": "Msaada wa familia au mwenza",
+        "allowance": "Posho ya mwanafunzi au ufadhili",
+        "other": "Kitu kingine",
+        "noIncome": "Kwa sasa sina kipato"
+      },
+      "location": {
+        "title": "Unaishi wapi kwa sasa?",
+        "desc": "Jiji, mji, au mkoa.",
+        "placeholder": "Mfano: Dar es Salaam au Arusha"
+      },
+      "reflection": {
+        "title": "Maisha bora ya kifedha yangekuwa na maana gani kwako?",
+        "desc": "Shiriki kwa kadri unavyojisikia huru.",
+        "placeholder": "Andika kwa uhuru...",
+        "reassurance": "Mawazo yako yanabaki kuwa ya siri."
+      },
+      "frequency": {
+        "title": "Katika siku 30 zilizopita, jambo hili limetokea mara ngapi?",
+        "situation": "Kufanya manunuzi yasiyopangwa yaliyoathiri bajeti yako"
+      },
+      "rating": {
+        "title": "Changamoto hii inaathiri maisha yako ya kila siku kwa kiasi gani?",
+        "minLabel": "Kidogo sana",
+        "maxLabel": "Kwa kiasi kikubwa"
+      },
+      "incomeRange": {
+        "title": "Kwa makadirio, unakuwa na kiasi gani cha pesa cha kutumia kwa mwezi?",
+        "desc": "Makundi haya ni ya makadirio na ni hiari kabisa.",
+        "reassurance": "Yanatumika tu kuelewa tofauti za hali za kifedha.",
+        "no_income": "Sina kipato kwa sasa",
+        "below_100k": "Chini ya TZS 100,000",
+        "100k_249k": "TZS 100,000–249,999",
+        "250k_499k": "TZS 250,000–499,999",
+        "500k_999k": "TZS 500,000–999,999",
+        "1m_1999k": "TZS 1,000,000–1,999,999",
+        "2m_plus": "TZS 2,000,000 au zaidi",
+        "prefer_not": "Ningependa kutosema"
+      },
+      "goals": {
+        "title": "Ni nini ungependa kuboresha zaidi?",
+        "savings": "Kuweka akiba kwa uthabiti",
+        "spending": "Kuelewa matumizi yangu",
+        "planning": "Kupanga mapema",
+        "stress": "Kupunguza msongo wa kifedha"
+      },
+      "priority": {
+        "title": "{{name}}, kati ya yote uliyochagua, ni lipi lingeleta mabadiliko makubwa zaidi maishani mwako sasa?",
+        "titleFallback": "Kati ya yote uliyochagua, ni lipi lingeleta mabadiliko makubwa zaidi maishani mwako sasa?"
+      },
+      "followUpConsent": {
+        "title": "Je, ungependa kushiriki mazungumzo mafupi ya ufuatiliaji?",
+        "desc": "Ni hiari kabisa na huhifadhiwa kando na majibu yako ya utafiti.",
+        "label": "Ndiyo, niko tayari kwa mazungumzo mafupi ya ufuatiliaji."
+      }
+    }
+  },
+  "session": {
+    "hydrating": "Inarejesha hatua uliyofikia…",
+    "autosave": "Maendeleo yamehifadhiwa kwa kipindi hiki",
+    "restoredAnnouncement": "Maendeleo yako ya awali yamerejeshwa.",
+    "resume": {
+      "titleNamed": "Karibu tena, {{name}}.",
+      "titleFallback": "Karibu tena.",
+      "body": "Unaweza kuendelea pale ulipoishia, au kuanza upya.",
+      "continueCta": "Endelea",
+      "startAgainCta": "Anza upya"
+    },
+    "confirmReset": {
+      "title": "Anza upya?",
+      "body": "Majibu yako ya sasa kwenye kifaa hiki yatafutwa.",
+      "keepCta": "Tunza maendeleo yangu",
+      "confirmCta": "Anza upya"
+    },
+    "corrupted": {
+      "title": "Hatukuweza kurejesha maendeleo yako ya awali.",
+      "body": "Unaweza kuanza upya kwa usalama.",
+      "startAgainCta": "Anza upya"
+    },
+    "errorBoundary": {
+      "title": "Kuna tatizo limetokea.",
+      "body": "Maendeleo yako kwenye ukurasa huu bado yanaweza kupatikana.",
+      "tryAgainCta": "Jaribu tena",
+      "startAgainCta": "Anza upya"
+    }
+  }
+}

@@ -1,0 +1,134 @@
+/* ==========================================================================
+   My Steward Design System — Three-Layer Token Architecture
+   1. Primitive tokens (raw values)
+   2. Semantic tokens (purpose-driven interface roles)
+   3. Component-level tokens (specific component defaults)
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     LAYER 1: PRIMITIVE TOKENS
+     ------------------------------------------------------------------------ */
+
+  /* Approved Brand Colours */
+  --primitive-lavender-300: #ccccff;
+  --primitive-indigo-500: #6666cc;
+  --primitive-indigo-600: #5555b8;
+  --primitive-indigo-700: #4848a5;
+  --primitive-lavender-100: #e5e5ff;
+  --primitive-neutral-50: #f8f8ff;
+  --primitive-mint-200: #b2f0e8;
+  --primitive-energy-200: #ffd580;
+
+  /* Supporting Neutrals & Feedback */
+  --primitive-ink-900: #202035;
+  --primitive-ink-700: #50506b;
+  --primitive-ink-500: #686879;
+  --primitive-white: #ffffff;
+  --primitive-border-200: #dddde8;
+  --primitive-border-100: #e8e8f0;
+  --primitive-disabled-100: #eeeef5;
+  --primitive-disabled-400: #8e8ea3;
+  --primitive-teal-800: #075056;
+  --primitive-red-700: #a52a2a;
+  --primitive-red-50: #fdecec;
+  --primitive-amber-800: #6e4b00;
+  --primitive-amber-50: #fff4db;
+
+  /* Spacing Scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-30: 120px;
+
+  /* Shape & Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+
+  /* Elevation / Shadows (restrained & functional) */
+  --shadow-none: none;
+  --shadow-subtle: 0 1px 2px rgba(32, 32, 53, 0.04), 0 4px 12px rgba(32, 32, 53, 0.03);
+  --shadow-floating: 0 8px 24px rgba(32, 32, 53, 0.08), 0 2px 6px rgba(32, 32, 53, 0.04);
+  --shadow-overlay: 0 16px 40px rgba(32, 32, 53, 0.12);
+
+  /* Typography Families */
+  --font-heading:
+    'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* ------------------------------------------------------------------------
+     LAYER 2: SEMANTIC TOKENS
+     ------------------------------------------------------------------------ */
+
+  /* Surfaces & Backgrounds */
+  --color-bg-page: var(--primitive-neutral-50);
+  --color-surface-primary: var(--primitive-white);
+  --color-surface-secondary: var(--primitive-neutral-50);
+  --color-surface-brand: var(--primitive-lavender-300);
+  --color-surface-elevated: var(--primitive-white);
+  --color-surface-accent: var(--primitive-mint-200);
+  --color-surface-energy: var(--primitive-energy-200);
+
+  /* Text */
+  --color-text-primary: var(--primitive-ink-900);
+  --color-text-secondary: var(--primitive-ink-700);
+  --color-text-muted: var(--primitive-ink-500);
+  --color-text-inverse: var(--primitive-white);
+
+  /* Borders & Focus */
+  --color-border-default: var(--primitive-border-200);
+  --color-border-subtle: var(--primitive-border-100);
+  --color-border-interactive: var(--primitive-indigo-500);
+  --color-focus-ring: var(--primitive-indigo-500);
+
+  /* Actions */
+  --color-action-primary: var(--primitive-indigo-500);
+  --color-action-primary-hover: var(--primitive-indigo-600);
+  --color-action-primary-active: var(--primitive-indigo-700);
+
+  /* Selection States */
+  --color-selected-surface: var(--primitive-lavender-100);
+  --color-selected-border: var(--primitive-indigo-500);
+
+  /* Disabled States */
+  --color-disabled-surface: var(--primitive-disabled-100);
+  --color-disabled-text: var(--primitive-disabled-400);
+
+  /* Feedback States */
+  --color-success-surface: var(--primitive-mint-200);
+  --color-success-text: var(--primitive-teal-800);
+  --color-error-surface: var(--primitive-red-50);
+  --color-error-text: var(--primitive-red-700);
+  --color-warning-surface: var(--primitive-amber-50);
+  --color-warning-text: var(--primitive-amber-800);
+
+  /* ------------------------------------------------------------------------
+     LAYER 3: COMPONENT-LEVEL TOKENS
+     ------------------------------------------------------------------------ */
+  --btn-radius: var(--radius-md);
+  --input-radius: var(--radius-md);
+  --card-radius: var(--radius-lg);
+  --panel-radius: var(--radius-xl);
+  --progress-radius: var(--radius-full);
+
+  /* Content & Layout Widths */
+  --content-narrow: 640px;
+  --content-default: 720px;
+  --content-wide: 840px;
+  --layout-balanced-max: 960px;
+  --layout-max: 1440px;
+}

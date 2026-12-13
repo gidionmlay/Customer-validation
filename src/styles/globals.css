@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './typography.css';
+@import './motion.css';
+
+@theme {
+  --color-bg-page: var(--color-bg-page);
+  --color-surface-primary: var(--color-surface-primary);
+  --color-surface-secondary: var(--color-surface-secondary);
+  --color-surface-brand: var(--color-surface-brand);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-accent: var(--color-surface-accent);
+  --color-surface-energy: var(--color-surface-energy);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-inverse: var(--color-text-inverse);
+
+  --color-border-default: var(--color-border-default);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-interactive: var(--color-border-interactive);
+  --color-focus-ring: var(--color-focus-ring);
+
+  --color-action-primary: var(--color-action-primary);
+  --color-action-primary-hover: var(--color-action-primary-hover);
+  --color-action-primary-active: var(--color-action-primary-active);
+
+  --color-selected-surface: var(--color-selected-surface);
+  --color-selected-border: var(--color-selected-border);
+
+  --color-disabled-surface: var(--color-disabled-surface);
+  --color-disabled-text: var(--color-disabled-text);
+
+  --color-success-surface: var(--color-success-surface);
+  --color-success-text: var(--color-success-text);
+  --color-error-surface: var(--color-error-surface);
+  --color-error-text: var(--color-error-text);
+  --color-warning-surface: var(--color-warning-surface);
+  --color-warning-text: var(--color-warning-text);
+
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+}

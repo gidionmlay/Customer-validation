@@ -1,0 +1,332 @@
+{
+  "survey": {
+    "nav": {
+      "finish": "Complete survey",
+      "sectionProgress": "Section {{current}} of {{total}}"
+    },
+    "frequencyScale": {
+      "momentCounter": "Moment {{current}} of {{total}}",
+      "never": "Never",
+      "once": "Once",
+      "two_to_three": "2–3 times",
+      "weekly": "Weekly",
+      "daily_or_almost_daily": "Daily or almost daily",
+      "not_applicable": "Not applicable"
+    },
+    "sections": {
+      "section_01_profile": {
+        "title": "Getting to know you",
+        "number": "Section 01",
+        "statement": "Let's start with a little about you.",
+        "supporting": "It helps us understand how different life situations shape people's experiences with money."
+      },
+      "section_02_experience": {
+        "title": "Your everyday experience with money",
+        "number": "Section 02",
+        "statement": "Now let's talk about everyday money moments.",
+        "supporting": "There are no good or bad answers — we're interested in what actually happens."
+      },
+      "section_03_behaviours": {
+        "title": "What you've tried so far",
+        "number": "Section 03",
+        "statement": "Everyone has their own way of managing money.",
+        "supporting": "Let's understand what you've tried and what actually works for you."
+      },
+      "section_04_needs": {
+        "title": "Looking ahead",
+        "number": "Section 04",
+        "statement": "{{name}}, let's look at what you'd like to improve.",
+        "statementFallback": "Now let's look forward.",
+        "supporting": "What would make your financial life feel better, clearer or more secure?"
+      },
+      "section_05_support": {
+        "title": "Finding better support",
+        "number": "Section 05",
+        "statement": "We're almost done.",
+        "supporting": "A few final questions will help us understand what kind of support people would genuinely find useful."
+      }
+    },
+    "questions": {
+      "profile_age_group": {
+        "title": "Which age group are you in?",
+        "options": {
+          "18_24": "18–24",
+          "25_34": "25–34",
+          "35_44": "35–44",
+          "45_plus": "45 or above",
+          "prefer_not_to_say": "I'd rather not say"
+        }
+      },
+      "profile_current_activity": {
+        "title": "What best describes what you're doing at the moment?",
+        "options": {
+          "student": "I'm studying at university or college",
+          "employed": "I'm employed",
+          "freelancer": "I work as a freelancer",
+          "self_employed": "I'm self-employed",
+          "business_owner": "I run a business",
+          "seeking_work": "I'm currently looking for work",
+          "other": "Something else"
+        }
+      },
+      "profile_location": {
+        "title": "Where are you currently based?",
+        "description": "City or region is enough.",
+        "placeholder": "e.g. Dar es Salaam or Arusha"
+      },
+      "profile_income_sources": {
+        "title": "Where does most of your money usually come from?",
+        "description": "Choose everything that applies.",
+        "options": {
+          "salary": "Salary",
+          "student_allowance": "Student loan or allowance",
+          "family_support": "Family or guardian support",
+          "business": "My business",
+          "freelance": "Freelance or contract work",
+          "casual_jobs": "Casual or temporary jobs",
+          "investments": "Investments",
+          "no_income": "I don't currently have a source of income",
+          "other": "Somewhere else"
+        }
+      },
+      "profile_monthly_money_range": {
+        "title": "In a typical month, roughly how much money do you receive?",
+        "description": "An estimate is perfectly fine.",
+        "options": {
+          "no_income": "No current income",
+          "below_100k": "Below TZS 100,000",
+          "100k_249k": "TZS 100,000–249,999",
+          "250k_499k": "TZS 250,000–499,999",
+          "500k_999k": "TZS 500,000–999,999",
+          "1m_1999k": "TZS 1,000,000–1,999,999",
+          "2m_plus": "TZS 2,000,000 or more",
+          "prefer_not_to_say": "I'd rather not say"
+        }
+      },
+      "profile_income_predictability": {
+        "title": "Is the money you receive usually predictable?",
+        "options": {
+          "very_predictable": "Yes, I usually know when and how much I'll receive",
+          "mostly_predictable": "Most of the time",
+          "changes_sometimes": "It changes from time to time",
+          "quite_unpredictable": "It's quite unpredictable",
+          "no_regular_income": "I don't have a regular income"
+        }
+      },
+      "experience_frequency_30d": {
+        "title": "Thinking about the past 30 days, how often have you experienced this?",
+        "items": {
+          "lost_track_spending": "Lost track of where my money went",
+          "unplanned_purchase": "Bought something I hadn't planned for",
+          "difficulty_saving": "Found it difficult to save",
+          "ran_out_before_next_income": "Ran out of money before receiving more",
+          "difficulty_following_plan": "Found it difficult to stick to my plan or budget",
+          "unexpected_expenses": "Had an unexpected expense that affected my plans",
+          "difficulty_debt_payment": "Found it difficult to meet a debt payment",
+          "uncertain_financial_decision": "Felt unsure about a money decision",
+          "worried_financial_future": "Worried about my financial future"
+        }
+      },
+      "experience_primary_challenge": {
+        "title": "Of the money challenges you experience, which one feels hardest right now?",
+        "options": {
+          "understanding_spending": "Understanding where my money goes",
+          "unnecessary_spending": "Controlling unnecessary spending",
+          "consistent_saving": "Saving money consistently",
+          "insufficient_income": "Not having enough income",
+          "unpredictable_income": "Not knowing when I'll receive money",
+          "unexpected_expenses": "Dealing with unexpected expenses",
+          "managing_debt": "Managing money I owe",
+          "financial_decisions": "Knowing how to make better money decisions",
+          "future_planning": "Planning for my future",
+          "no_major_challenge": "I don't have a major money challenge right now",
+          "other": "Something else"
+        }
+      },
+      "experience_primary_challenge_severity": {
+        "title": "How much does this challenge affect your everyday life?",
+        "minLabel": "Not much",
+        "maxLabel": "A lot"
+      },
+      "experience_consequences_30d": {
+        "title": "In the past month, have money challenges led to any of these situations?",
+        "description": "Choose everything that feels relevant.",
+        "options": {
+          "could_not_save": "I couldn't save as much as I wanted",
+          "borrowed_money": "I had to borrow money",
+          "delayed_payment": "I delayed paying something important",
+          "ran_out_of_money": "I ran out of money",
+          "missed_goal": "I couldn't achieve something I had planned",
+          "felt_stressed": "I felt stressed or worried about money",
+          "cut_back_essentials": "I had to cut back on essential things",
+          "missed_opportunity": "I missed a business or investment opportunity",
+          "none": "None of these",
+          "other": "Something else"
+        }
+      },
+      "experience_recent_story": {
+        "title": "Would you mind sharing a recent moment when managing your money felt difficult?",
+        "description": "Share as much or as little as you're comfortable with.",
+        "placeholder": "Share a moment in your own words...",
+        "reassurance": "Your story stays private and helps us understand real-life context."
+      },
+      "behaviour_tracking_methods": {
+        "title": "How do you usually keep track of your money?",
+        "description": "Choose everything that applies.",
+        "options": {
+          "in_head": "I keep things in my head",
+          "notebook": "I write things down in a notebook",
+          "spreadsheets": "I use Excel or Google Sheets",
+          "finance_app": "I use a financial management app",
+          "bank_mobile_statements": "I check bank or mobile money statements",
+          "separate_accounts": "I separate money into different accounts or wallets",
+          "friends_family": "I ask friends or family for help or advice",
+          "not_tracking": "I don't really keep track of it",
+          "other": "I have another way"
+        }
+      },
+      "behaviour_current_method_effectiveness": {
+        "title": "How well is your current way of managing money working for you?",
+        "options": {
+          "not_working": "Not working for me at all",
+          "could_be_better": "It could be much better",
+          "works_sometimes": "It works sometimes",
+          "working_quite_well": "It's working quite well",
+          "working_really_well": "It works really well for me",
+          "no_method": "I don't have a particular method"
+        }
+      },
+      "behaviour_method_difficulties": {
+        "title": "What makes managing your money difficult with your current approach?",
+        "description": "Choose everything that feels relevant.",
+        "options": {
+          "too_much_effort": "It takes too much time or effort",
+          "forget_to_track": "I often forget to keep track",
+          "feels_complicated": "It feels complicated",
+          "no_future_prep": "It doesn't help me prepare for the future",
+          "struggle_decisions": "I still struggle to make good money decisions",
+          "irregular_income_fit": "It doesn't work well when my income changes",
+          "lack_guidance": "I don't get enough guidance",
+          "too_expensive": "It costs more than I can afford",
+          "privacy_security": "I'm concerned about privacy or security",
+          "nothing_really": "Nothing really",
+          "other": "Something else"
+        }
+      },
+      "behaviour_improvement_attempts": {
+        "title": "Over the past three months, have you tried to improve how you manage money?",
+        "options": {
+          "yes_consistent": "Yes, and I've managed to stay consistent",
+          "yes_struggled": "Yes, but I've struggled to stay consistent",
+          "yes_stopped": "Yes, but I eventually stopped",
+          "not_yet_like_to": "Not yet, but I'd like to",
+          "no_need": "No, I don't feel the need right now"
+        }
+      },
+      "needs_desired_improvements": {
+        "title": "What would you most like to improve about your financial life?",
+        "description": "Choose everything that matters to you.",
+        "options": {
+          "understand_spending": "Understand where my money goes",
+          "control_spending": "Control unnecessary spending",
+          "save_consistently": "Save more consistently",
+          "prepare_unexpected": "Prepare for unexpected expenses",
+          "manage_irregular_income": "Manage irregular income better",
+          "reduce_debt": "Manage or reduce debt",
+          "increase_income": "Increase my income",
+          "better_decisions": "Make better financial decisions",
+          "achieve_goals": "Make progress towards financial goals",
+          "prepare_investing": "Prepare myself for investing",
+          "less_stress": "Feel less stressed about money",
+          "other": "Something else"
+        }
+      },
+      "needs_primary_priority": {
+        "title": "Of the things you've selected, which one would make the biggest difference in your life right now?"
+      },
+      "needs_urgency": {
+        "title": "When would you ideally like to start improving this part of your financial life?",
+        "options": {
+          "asap": "As soon as possible",
+          "next_month": "Within the next month",
+          "next_three_months": "Within the next three months",
+          "next_year": "Sometime within the next year",
+          "not_focusing_now": "It's not something I'm focusing on right now"
+        }
+      },
+      "needs_financial_wellbeing_meaning": {
+        "title": "Imagine feeling more confident and secure with your money. What would that mean for your life?",
+        "placeholder": "For me, it would mean..."
+      },
+      "commercial_paid_financial_support": {
+        "title": "Have you ever spent money on something that helped you manage or understand your finances better?",
+        "options": {
+          "yes_regularly": "Yes, I currently pay regularly",
+          "yes_occasionally": "Yes, from time to time",
+          "paid_before": "I've paid for something before",
+          "no": "No, I haven't"
+        }
+      },
+      "commercial_monthly_price": {
+        "title": "Imagine finding a digital service that genuinely helps with your biggest money challenge. What would you feel comfortable paying each month?",
+        "options": {
+          "prefer_free": "I'd prefer a free service",
+          "under_1000": "Less than TZS 1,000",
+          "1000_2999": "TZS 1,000–2,999",
+          "3000_4999": "TZS 3,000–4,999",
+          "5000_9999": "TZS 5,000–9,999",
+          "10000_plus": "TZS 10,000 or more",
+          "depends_helpfulness": "It would depend on how helpful it is",
+          "not_interested": "I wouldn't be interested in using it"
+        }
+      },
+      "followup_interest": {
+        "title": "Would you be open to another conversation or trying something we're building to help people manage money better?",
+        "options": {
+          "yes": "Yes, I'd be happy to",
+          "maybe": "Maybe, I'd like to know more first",
+          "no": "Not at the moment"
+        }
+      },
+      "followup_contact": {
+        "title": "How can we reach you?",
+        "description": "If you're comfortable, leave an email address or phone number so we can contact you about future research.",
+        "placeholder": "Email address or phone number"
+      },
+      "followup_contact_consent": {
+        "title": "Permission to follow up",
+        "label": "I'm happy for the My Steward research team to contact me about future research or testing."
+      }
+    },
+    "completion": {
+      "eyebrow": "Survey Complete",
+      "titleNamed": "Thank you for sharing your experience, {{name}}.",
+      "titleFallback": "Thank you for sharing your experience.",
+      "supporting1": "Every financial journey is different.",
+      "supporting2": "Your answers help us better understand the real challenges people face and what meaningful financial support could look like.",
+      "localNoticeTitle": "Saved locally on this device",
+      "localNoticeBody": "Your survey is complete on this device. Backend submission will be connected in a later phase.",
+      "reviewCta": "Review answers",
+      "restartCta": "Start a new session"
+    },
+    "submission": {
+      "submittingTitle": "Sending your response…",
+      "submittingBody": "Please stay on this page for a moment while we securely record your answers.",
+      "submittingNotice": "Securely sending your anonymized research responses.",
+      "receivedTitle": "Thank you. Your response has been received.",
+      "receivedNoticeTitle": "Response securely recorded",
+      "receivedNoticeBody": "Your anonymized research answers have been saved. Any optional follow-up contact is stored separately.",
+      "errorTitle": "We couldn't send your response just yet.",
+      "errorBody": "Your answers are still available in this session.",
+      "retryNoticeTitle": "Temporary connection issue",
+      "fatalNoticeTitle": "Some information needs review",
+      "errorPreservedNotice": "Nothing has been lost. You can try again now or return to review your answers.",
+      "tryAgainCta": "Try again",
+      "returnToSurveyCta": "Return to survey",
+      "sendNowCta": "Send response",
+      "followUpErrorTitle": "Your survey answers were saved, but your optional contact details could not be sent yet.",
+      "followUpErrorBody": "You can try sending your follow-up contact again below without resending the survey.",
+      "retryFollowUpCta": "Try sending contact again"
+    }
+  }
+}
