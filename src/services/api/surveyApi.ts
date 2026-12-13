@@ -19,16 +19,29 @@ export interface SubmissionAckDTO {
 export interface FollowUpRequestDTO {
   responseId: string;
   consent: true;
+  contactConsent?: true;
   consentedAt?: string;
   contact: string;
 }
 
-export interface ApiErrorPayload {
-  error?: {
-    code?: string;
-    message?: string;
-    requestId?: string;
-  };
+export interface AppsScriptResponseEnvelope {
+  ok?: boolean;
+  status?:
+    | 'received'
+    | 'already_received'
+    | 'validation_error'
+    | 'consent_required'
+    | 'temporary_error'
+    | 'available'
+    | 'error';
+  code?: string;
+  message?: string;
+  responseId?: string;
+  receivedAt?: string;
+  requestId?: string;
+  surveyId?: string;
+  surveyVersion?: string;
+  acceptedLanguages?: SurveyLanguage[];
 }
 
 export class SurveyApiError extends Error {
@@ -62,26 +75,36 @@ export interface ApiRequestOptions {
 export function resolveConfiguredApiBaseUrl(override?: string): string {
   const runtimeOverride =
     typeof window !== 'undefined'
-      ? (window as unknown as { __MY_STEWARD_API_BASE_URL__?: string }).__MY_STEWARD_API_BASE_URL__
+      ? ((
+          window as unknown as {
+            __MY_STEWARD_APPS_SCRIPT_URL__?: string;
+            __MY_STEWARD_API_BASE_URL__?: string;
+          }
+        ).__MY_STEWARD_APPS_SCRIPT_URL__ ??
+        (window as unknown as { __MY_STEWARD_API_BASE_URL__?: string }).__MY_STEWARD_API_BASE_URL__)
       : undefined;
-  const raw = (override ?? runtimeOverride ?? appConfig.apiBaseUrl).trim();
+  const raw = (override ?? runtimeOverride ?? appConfig.appsScriptUrl).trim();
   return raw.replace(/\/+$/, '');
 }
 
-function isRetryableStatus(status: number): boolean {
+function isRetryableHttpStatus(status: number): boolean {
   return status === 408 || status === 429 || status >= 500;
 }
 
-async function requestJson<T>(
-  path: string,
-  init: RequestInit,
+function isRetryableAppStatus(status?: AppsScriptResponseEnvelope['status']): boolean {
+  return status === 'temporary_error' || status === 'error' || !status;
+}
+
+async function postAppsScript<T>(
+  action: 'submit_response' | 'submit_followup',
+  payload: unknown,
   options: ApiRequestOptions = {},
 ): Promise<T> {
-  const baseUrl = resolveConfiguredApiBaseUrl(options.baseUrl);
-  if (!baseUrl) {
+  const endpointUrl = resolveConfiguredApiBaseUrl(options.baseUrl);
+  if (!endpointUrl) {
     throw new SurveyApiError({
       code: 'API_NOT_CONFIGURED',
-      message: 'Backend API URL is not configured.',
+      message: 'Apps Script Web App URL is not configured.',
       status: 0,
       retryable: false,
     });
@@ -93,34 +116,52 @@ async function requestJson<T>(
   const timer = globalThis.setTimeout(() => controller.abort(), timeoutMs);
 
   try {
-    const response = await fetchFn(`${baseUrl}${path}`, {
-      ...init,
+    // Simple text/plain POST avoids CORS preflight issues against Apps Script /exec
+    const response = await fetchFn(endpointUrl, {
+      method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        ...(init.headers ?? {}),
+        'Content-Type': 'text/plain;charset=utf-8',
       },
+      body: JSON.stringify({ action, payload }),
       signal: controller.signal,
     });
 
-    let parsed: unknown = null;
+    let parsed: AppsScriptResponseEnvelope | null = null;
     try {
-      parsed = await response.json();
+      parsed = (await response.json()) as AppsScriptResponseEnvelope;
     } catch {
       parsed = null;
     }
 
     if (!response.ok) {
-      const errBody = parsed as ApiErrorPayload | null;
-      const code = errBody?.error?.code ?? `HTTP_${response.status}`;
+      const code = parsed?.code ?? `HTTP_${response.status}`;
       const message =
-        errBody?.error?.message ??
-        'We could not complete your request right now. Please try again.';
+        parsed?.message ?? 'We could not complete your request right now. Please try again.';
       throw new SurveyApiError({
         code,
         message,
         status: response.status,
-        retryable: isRetryableStatus(response.status),
-        requestId: errBody?.error?.requestId,
+        retryable: isRetryableHttpStatus(response.status),
+        requestId: parsed?.requestId,
+      });
+    }
+
+    if (
+      !parsed ||
+      parsed.ok === false ||
+      parsed.status === 'validation_error' ||
+      parsed.status === 'consent_required' ||
+      parsed.status === 'temporary_error' ||
+      parsed.status === 'error'
+    ) {
+      const appStatus = parsed?.status;
+      throw new SurveyApiError({
+        code: parsed?.code ?? 'SUBMISSION_FAILED',
+        message:
+          parsed?.message ?? 'We could not complete your request right now. Please try again.',
+        status: appStatus === 'validation_error' || appStatus === 'consent_required' ? 422 : 503,
+        retryable: isRetryableAppStatus(appStatus),
+        requestId: parsed?.requestId,
       });
     }
 
@@ -148,33 +189,44 @@ async function requestJson<T>(
   }
 }
 
-export function getSurveyConfig(options?: ApiRequestOptions): Promise<SurveyConfigDTO> {
-  return requestJson<SurveyConfigDTO>('/survey/config', { method: 'GET' }, options);
+export async function getSurveyConfig(options: ApiRequestOptions = {}): Promise<SurveyConfigDTO> {
+  const endpointUrl = resolveConfiguredApiBaseUrl(options.baseUrl);
+  if (!endpointUrl) {
+    throw new SurveyApiError({
+      code: 'API_NOT_CONFIGURED',
+      message: 'Apps Script Web App URL is not configured.',
+      status: 0,
+      retryable: false,
+    });
+  }
+
+  const fetchFn = options.fetchImpl ?? globalThis.fetch;
+  const separator = endpointUrl.includes('?') ? '&' : '?';
+  const response = await fetchFn(`${endpointUrl}${separator}action=config`, { method: 'GET' });
+  const parsed = (await response.json()) as AppsScriptResponseEnvelope;
+  return {
+    surveyId: parsed.surveyId ?? 'my-steward-financial-discovery',
+    surveyVersion: parsed.surveyVersion ?? appConfig.surveyVersion,
+    acceptedLanguages: parsed.acceptedLanguages ?? ['en', 'sw'],
+  };
 }
 
 export function submitSurveyResponse(
   payload: ResearchPayload,
   options?: ApiRequestOptions,
 ): Promise<SubmissionAckDTO> {
-  return requestJson<SubmissionAckDTO>(
-    '/survey/responses',
-    {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    },
-    options,
-  );
+  return postAppsScript<SubmissionAckDTO>('submit_response', payload, options);
 }
 
 export function submitFollowUpContact(
   payload: FollowUpRequestDTO,
   options?: ApiRequestOptions,
 ): Promise<SubmissionAckDTO> {
-  return requestJson<SubmissionAckDTO>(
-    '/survey/follow-up',
+  return postAppsScript<SubmissionAckDTO>(
+    'submit_followup',
     {
-      method: 'POST',
-      body: JSON.stringify(payload),
+      ...payload,
+      contactConsent: payload.contactConsent ?? payload.consent,
     },
     options,
   );

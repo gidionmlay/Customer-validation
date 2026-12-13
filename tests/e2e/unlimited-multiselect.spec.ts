@@ -6,23 +6,30 @@ test.describe('Global Refinement — Unlimited Multi-Selection & Animated Checkb
   }) => {
     const submittedPayloads: Array<{ answers: Record<string, unknown> }> = [];
 
-    await page.addInitScript(() => {
-      (window as unknown as { __MY_STEWARD_API_BASE_URL__?: string }).__MY_STEWARD_API_BASE_URL__ =
-        'http://localhost:8000/api/v1';
-    });
+    const MOCK_EXEC_URL = 'https://script.google.com/macros/s/test-deployment/exec';
 
-    await page.route('**/api/v1/survey/responses', async (route) => {
-      const body = route.request().postDataJSON() as {
-        responseId: string;
-        answers: Record<string, unknown>;
+    await page.addInitScript((url: string) => {
+      (
+        window as unknown as { __MY_STEWARD_APPS_SCRIPT_URL__?: string }
+      ).__MY_STEWARD_APPS_SCRIPT_URL__ = url;
+    }, MOCK_EXEC_URL);
+
+    await page.route(MOCK_EXEC_URL, async (route) => {
+      const envelope = route.request().postDataJSON() as {
+        action: string;
+        payload: {
+          responseId: string;
+          answers: Record<string, unknown>;
+        };
       };
-      submittedPayloads.push({ answers: body.answers });
+      submittedPayloads.push({ answers: envelope.payload.answers });
       await route.fulfill({
-        status: 201,
+        status: 200,
         contentType: 'application/json',
         body: JSON.stringify({
+          ok: true,
           status: 'received',
-          responseId: body.responseId,
+          responseId: envelope.payload.responseId,
           receivedAt: new Date().toISOString(),
         }),
       });

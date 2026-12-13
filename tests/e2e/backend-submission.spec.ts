@@ -1,10 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 
+const MOCK_EXEC_URL = 'https://script.google.com/macros/s/test-deployment/exec';
+
 async function reachLastStepViaSeed(page: Page) {
-  await page.addInitScript(() => {
-    (window as unknown as { __MY_STEWARD_API_BASE_URL__?: string }).__MY_STEWARD_API_BASE_URL__ =
-      'http://localhost:8000/api/v1';
-  });
+  await page.addInitScript((url: string) => {
+    (
+      window as unknown as { __MY_STEWARD_APPS_SCRIPT_URL__?: string }
+    ).__MY_STEWARD_APPS_SCRIPT_URL__ = url;
+  }, MOCK_EXEC_URL);
 
   await page.goto('/survey-debug');
   await page.getByRole('button', { name: 'Seed student scenario' }).click();
@@ -32,21 +35,26 @@ async function reachLastStepViaSeed(page: Page) {
   await page.getByRole('radio', { name: 'Not at the moment' }).click();
 }
 
-test.describe('Phase 08 Backend Submission, Retry & Idempotency E2E', () => {
-  test('complete survey -> submit -> backend accepts -> final confirmation screen', async ({
+test.describe('Apps Script Submission, Retry & Idempotency E2E', () => {
+  test('complete survey -> submit -> Apps Script accepts -> final confirmation screen', async ({
     page,
   }) => {
     const receivedIds: string[] = [];
 
-    await page.route('**/api/v1/survey/responses', async (route) => {
-      const body = route.request().postDataJSON() as { responseId: string };
-      receivedIds.push(body.responseId);
+    await page.route(MOCK_EXEC_URL, async (route) => {
+      const envelope = route.request().postDataJSON() as {
+        action: string;
+        payload: { responseId: string };
+      };
+      expect(envelope.action).toBe('submit_response');
+      receivedIds.push(envelope.payload.responseId);
       await route.fulfill({
-        status: 201,
+        status: 200,
         contentType: 'application/json',
         body: JSON.stringify({
+          ok: true,
           status: 'received',
-          responseId: body.responseId,
+          responseId: envelope.payload.responseId,
           receivedAt: new Date().toISOString(),
         }),
       });
@@ -61,42 +69,45 @@ test.describe('Phase 08 Backend Submission, Retry & Idempotency E2E', () => {
     expect(receivedIds).toHaveLength(1);
   });
 
-  test('server 503 preserves answers and idempotent retry succeeds with same responseId', async ({
+  test('temporary_error preserves answers and idempotent retry succeeds with same responseId', async ({
     page,
   }) => {
     const seenResponseIds = new Set<string>();
     const requestIds: string[] = [];
     let attempt = 0;
 
-    await page.route('**/api/v1/survey/responses', async (route) => {
+    await page.route(MOCK_EXEC_URL, async (route) => {
       attempt += 1;
-      const body = route.request().postDataJSON() as { responseId: string };
-      requestIds.push(body.responseId);
+      const envelope = route.request().postDataJSON() as {
+        action: string;
+        payload: { responseId: string };
+      };
+      requestIds.push(envelope.payload.responseId);
 
       if (attempt === 1) {
-        // Simulate server-side write succeeded before 503 / timeout reached client
-        seenResponseIds.add(body.responseId);
+        seenResponseIds.add(envelope.payload.responseId);
         await route.fulfill({
-          status: 503,
+          status: 200,
           contentType: 'application/json',
           body: JSON.stringify({
-            error: {
-              code: 'SHEETS_UNAVAILABLE',
-              message: 'Temporary outage.',
-            },
+            ok: false,
+            status: 'temporary_error',
+            code: 'SHEETS_WRITE_FAILED',
+            message: 'Temporary outage.',
           }),
         });
         return;
       }
 
-      const alreadyExists = seenResponseIds.has(body.responseId);
-      seenResponseIds.add(body.responseId);
+      const alreadyExists = seenResponseIds.has(envelope.payload.responseId);
+      seenResponseIds.add(envelope.payload.responseId);
       await route.fulfill({
-        status: alreadyExists ? 200 : 201,
+        status: 200,
         contentType: 'application/json',
         body: JSON.stringify({
+          ok: true,
           status: alreadyExists ? 'already_received' : 'received',
-          responseId: body.responseId,
+          responseId: envelope.payload.responseId,
           receivedAt: new Date().toISOString(),
         }),
       });
@@ -110,7 +121,6 @@ test.describe('Phase 08 Backend Submission, Retry & Idempotency E2E', () => {
     ).toBeVisible();
     await expect(page.getByText('Your answers are still available in this session.')).toBeVisible();
 
-    // Retry sends the exact same responseId and receives idempotent already_received
     await page.getByRole('button', { name: 'Try again' }).click();
     await expect(
       page.getByRole('heading', { name: 'Thank you. Your response has been received.' }),

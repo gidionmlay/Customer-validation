@@ -61,23 +61,25 @@ function mockJsonResponse(status: number, body: unknown): Response {
   });
 }
 
-describe('Phase 08 Frontend Backend Submission & Retry UX', () => {
+describe('Apps Script Submission & Retry UX', () => {
   afterEach(() => {
     cleanup();
   });
 
   beforeEach(() => {
-    (window as unknown as { __MY_STEWARD_API_BASE_URL__?: string }).__MY_STEWARD_API_BASE_URL__ =
-      'http://localhost:8000/api/v1';
+    (
+      window as unknown as { __MY_STEWARD_APPS_SCRIPT_URL__?: string }
+    ).__MY_STEWARD_APPS_SCRIPT_URL__ = 'https://script.google.com/macros/s/test-deployment/exec';
     useSurveyStore.getState().resetOnboarding();
   });
 
-  it('handles successful submission (201) and displays server confirmation', async () => {
+  it('handles successful Apps Script submission (received) using text/plain simple POST', async () => {
     seedCompleteSurvey(false);
     const responseId = useSurveyStore.getState().responseId;
 
     const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(
-      mockJsonResponse(201, {
+      mockJsonResponse(200, {
+        ok: true,
         status: 'received',
         responseId,
         receivedAt: '2026-12-13T10:00:00Z',
@@ -89,10 +91,14 @@ describe('Phase 08 Frontend Backend Submission & Retry UX', () => {
     expect(useSurveyStore.getState().submissionStatus).toBe('submitted');
     expect(fetchMock).toHaveBeenCalledTimes(1);
 
-    // Ensure preferredName is never sent in the research payload (only preferredNamePresent)
-    const sentBody = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
-    expect(sentBody.preferredName).toBeUndefined();
-    expect(sentBody.preferredNamePresent).toBe(true);
+    const reqInit = fetchMock.mock.calls[0]?.[1];
+    expect((reqInit?.headers as Record<string, string>)['Content-Type']).toBe(
+      'text/plain;charset=utf-8',
+    );
+    const sentEnvelope = JSON.parse(String(reqInit?.body));
+    expect(sentEnvelope.action).toBe('submit_response');
+    expect(sentEnvelope.payload.preferredName).toBeUndefined();
+    expect(sentEnvelope.payload.preferredNamePresent).toBe(true);
 
     render(
       <AppProviders>
@@ -104,12 +110,13 @@ describe('Phase 08 Frontend Backend Submission & Retry UX', () => {
     ).toBeInTheDocument();
   });
 
-  it('handles duplicate idempotent acknowledgement (200 already_received)', async () => {
+  it('handles duplicate idempotent acknowledgement (already_received)', async () => {
     seedCompleteSurvey(false);
     const responseId = useSurveyStore.getState().responseId;
 
     const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(
       mockJsonResponse(200, {
+        ok: true,
         status: 'already_received',
         responseId,
         receivedAt: '2026-12-13T10:00:00Z',
@@ -120,74 +127,88 @@ describe('Phase 08 Frontend Backend Submission & Retry UX', () => {
     expect(useSurveyStore.getState().submissionStatus).toBe('already_received');
   });
 
-  it('maps offline failure, 422, 429, and 503 cleanly and supports retry recovery', async () => {
+  it('maps network failure, validation_error, consent_required, and temporary_error cleanly and supports retry', async () => {
     seedCompleteSurvey(false);
     const responseId = useSurveyStore.getState().responseId;
 
-    // Offline network error -> retryable_error
+    // Network failure -> retryable_error
     const offlineFetch = vi.fn<typeof fetch>().mockRejectedValueOnce(new TypeError('Failed'));
     await useSurveyStore.getState().submitCompletedSurvey({ fetchImpl: offlineFetch });
     expect(useSurveyStore.getState().submissionStatus).toBe('retryable_error');
     expect(useSurveyStore.getState().submissionErrorCode).toBe('NETWORK_ERROR');
 
-    // 422 validation error -> fatal_error
+    // validation_error -> fatal_error
     const validationFetch = vi.fn<typeof fetch>().mockResolvedValueOnce(
-      mockJsonResponse(422, {
-        error: { code: 'INVALID_SURVEY_RESPONSE', message: 'Invalid field.' },
+      mockJsonResponse(200, {
+        ok: false,
+        status: 'validation_error',
+        code: 'INVALID_SURVEY_RESPONSE',
+        message: 'Invalid field.',
       }),
     );
     await useSurveyStore.getState().submitCompletedSurvey({ fetchImpl: validationFetch });
     expect(useSurveyStore.getState().submissionStatus).toBe('fatal_error');
 
-    // 429 rate limit -> retryable_error
-    const rateLimitFetch = vi.fn<typeof fetch>().mockResolvedValueOnce(
-      mockJsonResponse(429, {
-        error: { code: 'RATE_LIMIT_EXCEEDED', message: 'Too many requests.' },
+    // consent_required -> fatal_error
+    const consentFetch = vi.fn<typeof fetch>().mockResolvedValueOnce(
+      mockJsonResponse(200, {
+        ok: false,
+        status: 'consent_required',
+        code: 'CONSENT_REQUIRED',
+        message: 'Consent required.',
       }),
     );
-    await useSurveyStore.getState().submitCompletedSurvey({ fetchImpl: rateLimitFetch });
-    expect(useSurveyStore.getState().submissionStatus).toBe('retryable_error');
+    await useSurveyStore.getState().submitCompletedSurvey({ fetchImpl: consentFetch });
+    expect(useSurveyStore.getState().submissionStatus).toBe('fatal_error');
 
-    // 503 Sheets unavailable -> retryable_error, preserves answers, then retry succeeds
-    const sheetsDownFetch = vi
+    // temporary_error -> retryable_error, preserves answers, then retry succeeds
+    const tempErrFetch = vi
       .fn<typeof fetch>()
       .mockResolvedValueOnce(
-        mockJsonResponse(503, {
-          error: { code: 'SHEETS_UNAVAILABLE', message: 'Unavailable' },
+        mockJsonResponse(200, {
+          ok: false,
+          status: 'temporary_error',
+          code: 'SHEETS_WRITE_FAILED',
+          message: 'Temporary error',
         }),
       )
       .mockResolvedValueOnce(
-        mockJsonResponse(201, {
+        mockJsonResponse(200, {
+          ok: true,
           status: 'received',
           responseId,
           receivedAt: '2026-12-13T10:05:00Z',
         }),
       );
 
-    await useSurveyStore.getState().submitCompletedSurvey({ fetchImpl: sheetsDownFetch });
+    await useSurveyStore.getState().submitCompletedSurvey({ fetchImpl: tempErrFetch });
     expect(useSurveyStore.getState().submissionStatus).toBe('retryable_error');
     expect(Object.keys(useSurveyStore.getState().surveyAnswers).length).toBeGreaterThan(10);
 
-    await useSurveyStore.getState().submitCompletedSurvey({ fetchImpl: sheetsDownFetch });
+    await useSurveyStore.getState().submitCompletedSurvey({ fetchImpl: tempErrFetch });
     expect(useSurveyStore.getState().submissionStatus).toBe('submitted');
   });
 
-  it('submits follow-up contact separately and isolates follow-up failure from research success', async () => {
+  it('submits follow-up contact separately via submit_followup and isolates follow-up failure', async () => {
     seedCompleteSurvey(true);
     const responseId = useSurveyStore.getState().responseId;
 
     const fetchMock = vi
       .fn<typeof fetch>()
       .mockResolvedValueOnce(
-        mockJsonResponse(201, {
+        mockJsonResponse(200, {
+          ok: true,
           status: 'received',
           responseId,
           receivedAt: '2026-12-13T10:00:00Z',
         }),
       )
       .mockResolvedValueOnce(
-        mockJsonResponse(503, {
-          error: { code: 'SHEETS_UNAVAILABLE', message: 'Follow-up unavailable' },
+        mockJsonResponse(200, {
+          ok: false,
+          status: 'temporary_error',
+          code: 'LOCK_TIMEOUT',
+          message: 'Follow-up unavailable',
         }),
       );
 
@@ -196,9 +217,13 @@ describe('Phase 08 Frontend Backend Submission & Retry UX', () => {
     expect(useSurveyStore.getState().submissionStatus).toBe('submitted');
     expect(useSurveyStore.getState().followUpSubmissionStatus).toBe('retryable_error');
 
-    // Mock global fetch for UI retry button
+    const secondCallBody = JSON.parse(String(fetchMock.mock.calls[1]?.[1]?.body));
+    expect(secondCallBody.action).toBe('submit_followup');
+    expect(secondCallBody.payload.contactConsent).toBe(true);
+
     const retryFetch = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
-      mockJsonResponse(201, {
+      mockJsonResponse(200, {
+        ok: true,
         status: 'received',
         responseId,
         receivedAt: '2026-12-13T10:01:00Z',

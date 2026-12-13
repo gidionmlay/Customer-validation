@@ -7,8 +7,8 @@ export {
   submitSurveyResponse,
 } from './surveyApi';
 export type {
-  ApiErrorPayload,
   ApiRequestOptions,
+  AppsScriptResponseEnvelope,
   FollowUpRequestDTO,
   SubmissionAckDTO,
   SurveyConfigDTO,

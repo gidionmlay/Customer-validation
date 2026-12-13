@@ -72,25 +72,28 @@ my-steward-survey/
 - Translation resources are centralized under `src/locales/en/` and `src/locales/sw/` with UTF-8 encoding.
 - Question IDs (`QuestionId`) and option IDs (`OptionId`) are stable and language-independent so analytics remain consistent regardless of respondent language.
 
-## 6. Proposed Backend Boundaries
+## 6. Backend Submission Architecture (Google Apps Script)
+
+The Customer Validation Survey uses Google Apps Script as its lightweight server-side submission layer. FastAPI is no longer part of the active survey deployment architecture (`backend/` is preserved only as a deprecated/archived historical reference).
 
 ```text
 React Survey (Browser)
     │
-    │ HTTPS / JSON (Public API endpoint only)
+    │ HTTPS POST (text/plain;charset=utf-8 JSON envelope, VITE_APPS_SCRIPT_URL)
     ▼
-Secure Backend API (Phase 08)
+Google Apps Script Web App (apps-script/)
     │
-    │ Server-side validation, rate limiting, deduplication
+    │ LockService, UUID/schema/catalog validation, formula escaping, idempotency
     ▼
-Google Sheets API (Service account stored server-side)
+SpreadsheetApp -> My Steward — Customer Validation Survey
     │
     ▼
-Research Intelligence Dashboard
+01 Survey Responses / 02 Survey Answers / 03 Follow-up Contacts / 04 API Audit
 ```
 
-- `src/services/surveySubmission.ts` defines the frontend service boundary (`SurveySubmissionService`).
-- No live spreadsheet connections or backend endpoints are implemented in Phase 00.
+- `src/services/api/surveyApi.ts` and `src/services/surveySubmission.ts` define the frontend submission boundary.
+- `apps-script/` contains the active server-side Google Apps Script modules (`Code.gs`, `Config.gs`, `Validation.gs`, `SheetsRepository.gs`, `Security.gs`, `Responses.gs`).
+- `backend/` (FastAPI) is deprecated/archived and excluded from active deployment.
 
 ## 7. Data Flow
 

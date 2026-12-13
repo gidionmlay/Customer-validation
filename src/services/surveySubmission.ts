@@ -18,7 +18,7 @@ export interface SurveySubmissionService {
 
 /**
  * Authoritative frontend submission service boundary.
- * Routes all survey submissions through the FastAPI backend API.
+ * Routes all survey submissions through the Google Apps Script Web App backend.
  * Never writes directly to Google Sheets or holds server credentials.
  */
 export const surveySubmissionService: SurveySubmissionService = {

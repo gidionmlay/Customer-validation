@@ -53,12 +53,11 @@
 - **Layout Refinement (Implemented):**
   - **Production survey now uses a unified centered editorial conversational layout. Split-screen layouts and large illustrations are no longer part of the approved participant experience.**
   - Replaced production `EditorialSplitLayout`, `BrandVisualPanel`, and decorative SVG illustrations with `BalancedSurveyLayout` (`640px` reflective, `720px` single/welcome/transition/completion, `840px` multiple-choice grids, `960px` max shell). Retained `EditorialSplitLayout` and graphic components only for archived dev showcases (`/layout-system`, `/experience-review`).
-- **Phase 08 (Implemented):**
-  - Added `backend/` alongside the existing root Vite frontend rather than moving frontend files into a `frontend/` subfolder to avoid disrupting established scripts and paths.
-  - Selected FastAPI + Pydantic v2 (`extra="forbid"`) with server-side canonical question catalog validation and `SHEETS_MODE=fake` default for credential-free local development (explicitly rejected in production).
-  - Protected all participant-entered text and contact values against spreadsheet formula injection via leading-quote escaping AND `valueInputOption="RAW"` in Google Sheets API v4.
-  - Separated research responses (`Survey V2 Responses`, `Survey V2 Answers`) from follow-up contacts (`Follow-up Contacts`) and excluded `preferredName` from research storage (recording only `preferred_name_present`).
-  - Implemented idempotent `responseId` handling and `processing -> complete / partial` status transitions to detect and repair Google Sheets partial writes on retry.
+- **Phase 08 (Superseded / Archived):**
+  - The FastAPI backend (`backend/`) is now deprecated/archived and no longer part of the active survey deployment architecture.
+- **Google Apps Script Migration (Active):**
+  - The Customer Validation Survey uses Google Apps Script (`apps-script/`) as its lightweight server-side submission layer. FastAPI is no longer part of the active survey deployment architecture.
+  - Frontend submits via `VITE_APPS_SCRIPT_URL` using simple `POST` (`Content-Type: text/plain;charset=utf-8`) with `{ action, payload }` JSON envelopes to avoid CORS preflight issues while preserving canonical IDs, `LockService.getScriptLock()`, batch `setValues()`, formula-injection protection, follow-up separation, and idempotent retry recovery.
 
 ## Technical Assumptions
 

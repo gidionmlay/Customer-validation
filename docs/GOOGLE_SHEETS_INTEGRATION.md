@@ -31,40 +31,28 @@ The backend writes exclusively to the dedicated **My Steward — Customer Valida
 
 `request_id`, `response_id`, `endpoint`, `event`, `status`, `received_at`, `processing_ms`, `error_code`
 
-## 3. Authentication & Credentials
+## 3. Execution & Authentication Boundary
 
-- Uses server-side Google Service Account credentials (`GOOGLE_SERVICE_ACCOUNT_JSON` or `GOOGLE_SERVICE_ACCOUNT_FILE`) scoped to `https://www.googleapis.com/auth/spreadsheets`.
-- Share the target spreadsheet with the service account email with Editor permission only.
-- Never commit service account JSON files or embed credentials in frontend bundles.
+- The Customer Validation Survey uses Google Apps Script (`apps-script/`) as its lightweight server-side submission layer. FastAPI (`backend/`) is no longer part of the active survey deployment architecture.
+- The Apps Script Web App executes as the deploying Google account (`Execute as: Me`) with `SpreadsheetApp.openById('1ETvDkYdlicZSXt394nI8lG3z7eUZAXdfzqE4AR1wjKw')`, so no service-account JSON or OAuth secrets are ever shipped to or exposed in the browser.
 
 ## 4. Formula Injection Protection
 
-Every user-entered text cell (`profile_location`, `experience_recent_story`, `needs_financial_wellbeing_meaning`, `other-text`, and `contact`) is:
+Every user-entered text cell (`profile_location`, `experience_recent_story`, `needs_financial_wellbeing_meaning`, `other-text`, and `contact`) is prefixed with a leading single quote (`'`) via `sanitizeForSheets()` if it starts with `=`, `+`, `-`, `@`, tab, or CR.
 
-1. Prefixed with a leading single quote (`'`) if it starts with `=`, `+`, `-`, `@`, tab, or CR.
-2. Appended using Google Sheets API `valueInputOption="RAW"` as defense-in-depth.
+## 5. Sheet & Header Verification
 
-## 5. Initialization & Header Verification
+- `apps-script/SheetsRepository.gs` retrieves `01 Survey Responses`, `02 Survey Answers`, `03 Follow-up Contacts`, and `04 API Audit` by exact name and fails safely if any required worksheet is missing.
+- Analysis tabs (`05`–`10`) and the historical `Steward Survey Responses` workbook are never modified.
 
-Run the idempotent initialization script before enabling live traffic:
+## 6. Idempotency, Concurrency & Partial-Write Recovery
 
-```bash
-cd backend
-.venv/bin/python -m app.scripts.initialize_sheets
-```
+Google Sheets is not a transactional database. To mitigate concurrent submissions and partial writes between `01 Survey Responses` and `02 Survey Answers`:
 
-- Creates missing V2 worksheets and headers without touching existing historical sheets.
-- Safe to run repeatedly.
-- `verify_headers()` fails safely with `SheetsConfigurationError` if required headers are missing or mismatched.
-
-## 6. Idempotency, Partial-Write Risk & Reconciliation
-
-Google Sheets is not a transactional database. To mitigate partial writes between `01 Survey Responses` and `02 Survey Answers`:
-
-1. Summary row is appended with `submission_status = "processing"`.
-2. Answer rows are batch-appended in a single API call.
-3. Summary row status is updated to `"complete"` (or `"partial"` if answer write fails before returning HTTP `503`).
-4. Retrying with the same `responseId` detects the `"partial"` summary row, appends missing answer rows if absent, updates status to `"complete"`, and returns `200 already_received` without duplicating the summary row.
-5. Run `.venv/bin/python -m app.scripts.reconcile_sheets` periodically to detect orphaned or incomplete rows.
+1. `Responses.gs` acquires `LockService.getScriptLock()` (`waitLock(15000)`) around duplicate checking and writes.
+2. Summary row is appended with `submission_status = "processing"`.
+3. Answer rows are batch-written in a single `range.setValues(rows)` call.
+4. Summary row status is updated to `"complete"` (or `"partial"` if answer write fails before returning `temporary_error`).
+5. Retrying with the same `responseId` detects the `"partial"` summary row, appends missing answer rows if absent, updates status to `"complete"`, and returns `already_received` without duplicating the summary row.
 
 _Scalability note:_ Sheet-based `response_id` lookup is suitable for initial validation research volume. For high-concurrency production scale, place a transactional datastore (e.g. PostgreSQL) ahead of Google Sheets.
