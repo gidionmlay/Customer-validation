@@ -8,7 +8,9 @@ The backend writes exclusively to the dedicated **My Steward — Customer Valida
 
 ### `01 Survey Responses` (one row per completed survey)
 
-`response_id`, `survey_id`, `survey_version`, `language`, `started_at`, `completed_at`, `received_at`, `duration_seconds`, `research_consent`, `preferred_name_present`, `age_group`, `current_activity`, `location`, `income_predictability`, `primary_challenge`, `challenge_severity`, `primary_priority`, `followup_interest`, `submission_status`
+`response_id`, `survey_id`, `survey_version`, `language`, `started_at`, `completed_at`, `received_at`, `duration_seconds`, `research_consent`, `preferred_name_present`, `age_group`, `current_activity`, `location`, `income_predictability`, `primary_challenge`, `challenge_severity`, `primary_priority`, `followup_interest`, `submission_status`, `referral_source`
+
+`referral_source` is captured once when a session starts and restored with that session. Accepted values are `student`, `steward-companion`, and `direct`. The research dashboard counts only `complete` rows for each source and shows older blank values as `unattributed_historical_completed`.
 
 - Never stores `preferredName` (only `preferred_name_present = TRUE/FALSE`).
 - Never stores email addresses or phone numbers.

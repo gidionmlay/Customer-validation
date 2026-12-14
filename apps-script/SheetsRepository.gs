@@ -90,6 +90,7 @@ function buildSummaryRow(validated, receivedAtIso, submissionStatus) {
     getFirst('needs_primary_priority'),
     getFirst('followup_interest'),
     submissionStatus,
+    validated.referralSource,
   ];
 }
 

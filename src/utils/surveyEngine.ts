@@ -404,6 +404,7 @@ export function calculateSurveyProgress(
 
 export interface ResearchPayload {
   responseId?: string;
+  referralSource?: string;
   surveyId: string;
   surveyVersion: string;
   language: SurveyLanguage;
@@ -432,6 +433,7 @@ export interface ClientSubmissionPreview {
 export interface PayloadBuildInput {
   definition?: ProductionSurveyDefinition;
   responseId?: string;
+  referralSource?: string;
   surveyId: string;
   surveyVersion: string;
   language: SurveyLanguage;
@@ -494,6 +496,7 @@ export function buildResearchPayload(params: PayloadBuildInput): ResearchPayload
 
   return {
     ...(params.responseId ? { responseId: params.responseId } : {}),
+    ...(params.referralSource ? { referralSource: params.referralSource } : {}),
     surveyId: params.surveyId,
     surveyVersion: params.surveyVersion,
     language: params.language,

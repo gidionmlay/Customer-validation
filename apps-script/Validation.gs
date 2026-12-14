@@ -446,6 +446,10 @@ function validateSurveySubmission(payload) {
   if (!isValidUuid(payload.responseId)) {
     throw new DomainValidationError('Invalid responseId UUID.', 'INVALID_RESPONSE_ID');
   }
+  const referralSource = payload.referralSource === undefined ? 'direct' : payload.referralSource;
+  if (['student', 'steward-companion', 'direct'].indexOf(referralSource) === -1) {
+    throw new DomainValidationError('Invalid referral source.', 'INVALID_REFERRAL_SOURCE');
+  }
   if (payload.surveyId !== CONFIG.SURVEY_ID) {
     throw new DomainValidationError('Unknown survey identifier.', 'INVALID_SURVEY_ID');
   }
@@ -567,6 +571,7 @@ function validateSurveySubmission(payload) {
 
   return {
     responseId: payload.responseId.trim(),
+    referralSource: referralSource,
     surveyId: payload.surveyId,
     surveyVersion: payload.surveyVersion,
     language: payload.language,

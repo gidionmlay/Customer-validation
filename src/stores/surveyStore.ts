@@ -13,6 +13,7 @@ import type { QuestionAnswer } from '@/types/answer';
 import type { SubmissionStatus, SurveyLanguage, SurveyStateShape } from '@/types/survey';
 import { normalizeQuestionAnswer } from '@/utils/answerNormalization';
 import { sanitizePreferredName } from '@/utils/name';
+import { getReferralSource, type ReferralSource } from '@/utils/referralSource';
 import {
   clearPersistedSession,
   loadPersistedSession,
@@ -43,6 +44,7 @@ export type DevSeedScenario = 'student' | 'freelancer' | 'kiswahili';
 
 export interface SurveyStore extends Omit<SurveyStateShape, 'answers'> {
   surveyId: string;
+  referralSource: ReferralSource;
   onboardingStep: OnboardingStep;
   onboardingComplete: boolean;
   surveyComplete: boolean;
@@ -109,6 +111,7 @@ function extractPersistedSlice(state: {
   surveyId: string;
   surveyVersion: string;
   responseId: string;
+  referralSource: ReferralSource;
   language: SurveyLanguage;
   preferredName: string;
   consent: { researchConsent: boolean; consentedAt?: string };
@@ -132,6 +135,7 @@ function extractPersistedSlice(state: {
     surveyId: state.surveyId,
     surveyVersion: state.surveyVersion,
     responseId: state.responseId,
+    referralSource: state.referralSource,
     language: state.language,
     preferredName: state.preferredName,
     researchConsent: state.consent.researchConsent,
@@ -160,6 +164,7 @@ const createInitialState = () => {
   return {
     surveyId: surveyDefinition.id,
     responseId: generateResponseId(),
+    referralSource: getReferralSource(),
     surveyVersion: appConfig.surveyVersion,
     preferredName: '',
     language: appConfig.defaultLanguage,
@@ -234,6 +239,7 @@ export const useSurveyStore = create<SurveyStore>((set, get) => {
         surveyId: restored.surveyId,
         surveyVersion: restored.surveyVersion,
         responseId: restored.responseId,
+        referralSource: restored.referralSource,
         language: restored.language,
         preferredName: restored.preferredName,
         consent: {
@@ -525,6 +531,7 @@ export const useSurveyStore = create<SurveyStore>((set, get) => {
       const payloadInput = {
         definition: surveyDefinition,
         responseId: state.responseId,
+        referralSource: state.referralSource,
         surveyId: state.surveyId,
         surveyVersion: state.surveyVersion,
         language: state.language,

@@ -68,6 +68,7 @@ export const persistedStateSchema = z.object({
   surveyId: z.string().min(1),
   surveyVersion: z.string().min(1),
   responseId: z.string().min(1),
+  referralSource: z.enum(['student', 'steward-companion', 'direct']).optional().default('direct'),
   language: z.enum(['en', 'sw']),
   preferredName: z.string().max(60),
   researchConsent: z.boolean(),
