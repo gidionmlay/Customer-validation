@@ -2,7 +2,8 @@ import { appConfig } from '@/config/env';
 import type { SurveyLanguage } from '@/types/survey';
 import type { ResearchPayload } from '@/utils/surveyEngine';
 
-export const DEFAULT_API_TIMEOUT_MS = 25_000;
+// Allow time for the Sheets write and Google's redirect to the submission receipt.
+export const DEFAULT_API_TIMEOUT_MS = 90_000;
 
 export interface SurveyConfigDTO {
   surveyId: string;
