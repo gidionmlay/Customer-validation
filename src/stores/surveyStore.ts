@@ -219,6 +219,7 @@ export const useSurveyStore = create<SurveyStore>((set, get) => {
 
       if (outcome.status === 'empty') {
         set({ persistenceStatus: 'ready', hasHydrated: true, resumePromptOpen: false });
+        persistCurrent();
         return;
       }
 
